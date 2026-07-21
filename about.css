@@ -1,0 +1,273 @@
+* {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #2c3e50;
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: url('homebg.jpg') ;
+      background-size: cover;
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(10px);
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      z-index: 1000;
+    }
+
+    .navh {
+      font-size: 24px;
+      color: #1e40af;
+      font-weight: bold;
+    }
+
+    nav a {
+      position: relative;
+      text-decoration: none;
+      color: #333;
+      padding: 10px 15px;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    nav a::after {
+      content: "";
+      position: absolute;
+      width: 0;
+      height: 2px;
+      left: 50%;
+      bottom: 0;
+      background-color: #2d6a4f;
+      transition: width 0.3s ease, left 0.3s ease;
+      border-radius: 2px;
+    }
+
+    nav a:hover {
+      color: #2d6a4f;
+    }
+
+    nav a:hover::after {
+      width: 100%;
+      left: 0;
+    }
+
+    main {
+      flex: 1;
+      padding: 140px 40px 60px;
+      padding-top: 250px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.25);
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      border-radius: 20px;
+      padding: 30px;
+      width: 300px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      backdrop-filter: blur(10px);
+      color: #1e293b;
+      transition: transform 0.3s ease, background 0.3s ease;
+      height: 300px;
+    }
+
+    .card:hover {
+      transform: scale(1.05);
+      background: rgba(255, 255, 255, 0.35);
+    }
+
+    .card h2 {
+      color: #2563eb;
+      margin-bottom: 15px;
+    }
+
+    .card p {
+      font-size: 1rem;
+      line-height: 1.5;
+      color: #334155;
+    }
+    .team { 
+    background: rgba(255, 255, 255, 0.25);
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      border-radius: 20px;
+      padding: 30px;
+      width: 300px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      backdrop-filter: blur(10px);
+      color: #1e293b;
+      transition: transform 0.3s ease, background 0.3s ease;
+      height: 300px;
+      text-align: center
+    }
+
+    .team:hover {
+      transform: scale(1.05);
+      background: rgba(255, 255, 255, 0.35);
+    }
+
+    .team h2 {
+      color: #2563eb;
+      margin-bottom: 15px;
+    }
+
+    .team p {
+      font-size: 1rem;
+      line-height: 1.5;
+      color: #334155;
+    }
+    .team {
+      width: 90%;
+    } 
+    .text {
+      text-align: left;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: rgba(255, 255, 255, 0.6);
+      backdrop-filter: blur(8px);
+      color: #334155;
+      box-shadow: inset 0 1px 3px rgba(0,0,0,0.1);
+    }
+
+    @media (max-width: 768px) {
+      main {
+        padding: 120px 20px 40px;
+        gap: 20px;
+      }
+
+      .card {
+        width: 90%;
+      }
+    }
+     .footer-divider {
+            line-height: 0;
+            background-color: #ffffff; 
+        }
+        .footer-divider svg {
+            display: block;
+            width: 100%;
+            height: 80px; 
+            fill: var(--footer-bg);
+        }
+
+        .footer-wave {
+            background: transparent;
+            color: var(--footer-text);
+            padding: 2rem 0 3rem 0;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            margin-top: -1px; 
+        }
+        
+        .footer-wave__main-grid {
+            display: grid;
+            grid-template-columns: 1fr; 
+            gap: 2.5rem;
+        }
+
+        .footer-wave__heading {
+            background: transparent;
+            font-size: 1rem;
+            font-weight: 600;
+            margin: 0 0 1rem 0;
+        }
+        .footer-wave {
+          margin-top: 350px;
+        }
+        
+        .footer-wave__links ul { margin: 0; padding: 0; list-style: none; }
+        .footer-wave__links li:not(:last-child) { margin-bottom: 0.75rem; }
+        .footer-wave__links a { color: var(--footer-text); text-decoration: none; transition: color 0.2s; }
+        .footer-wave__links a:hover { color: var(--footer-link-hover); }
+
+        .footer-wave__bottom {
+            margin-top: 3rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--footer-border);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+            text-align: center;
+        }
+        .footer-wave__copyright { font-size: 0.875em; }
+
+        @media (min-width: 600px) {
+            .footer-wave__main-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (min-width: 992px) {
+            .footer-wave__main-grid {
+                grid-template-columns: 1.5fr 1fr 1fr 1fr;
+            }
+            .footer-wave__bottom {
+                flex-direction: row;
+                justify-content: space-between;
+            }
+        }
+
+        .lead {
+  font-size: 1.15rem;
+ background: transparent;
+  line-height: 1.7;
+        }
+        h1 .line {
+  display: block;
+}
+
+.features {
+  padding: 60px 20px;
+  background: transparent;
+}
+
+.section-title {
+  text-align: center;
+  color: white;
+  margin-bottom: 40px;
+  font-size: 2rem;
+  margin-top: 250px;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.feature-card {
+  background: #171717; 
+  padding: 30px;
+  border-radius: 12px;
+  border: 1px solid #262626;
+  color: #ffffff;
+  transition: transform 0.3s ease; 
+}
+
+.feature-card:hover {
+  transform: translateY(-10px);
+  border-color: #444;
+}

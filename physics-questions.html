@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Physics Quiz</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: url('homebg.jpg') no-repeat center center fixed;
+            background-size: cover;
+            color: #fff9f9;
+            min-height: 100vh;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding-top: 100px; /* Leaves room for the sticky header so it doesn't overlap content */
+            padding-bottom: 40px;
+            padding-left: 20px;
+            padding-right: 20px;
+        }
+
+        .background {
+            background-image: url('homebg.jpg');
+            background-size: cover;
+            background-position: center;
+            filter: blur(5px);
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 100%;
+            z-index: -1;
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            background: transparent;
+        }
+
+        .navbar__container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .navbar__brand {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #c0392b;
+            text-decoration: none;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 15px;
+            margin: 0;
+            padding: 0;
+        }
+
+        nav a {
+            position: relative;
+            text-decoration: none;
+            color: #fffcfc;
+            padding: 8px 12px;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        nav a::after {
+            content: "";
+            position: absolute;
+            width: 0;
+            height: 2px;
+            left: 50%;
+            bottom: 0;
+            background-color: #6247aa; 
+            transition: width 0.3s ease, left 0.3s ease;
+            border-radius: 2px;
+        }
+
+        nav a:hover {
+            color: #6247aa;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+            left: 0;
+        }
+
+        .quiz-container {
+            background-color: white;
+            border-radius: 1rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            max-width: 800px;
+            width: 100%;
+            margin-top: 20px;
+        }
+        
+        .option {
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 2px solid #e2e8f0;
+            color: #111111;
+            font-weight: 600;
+        }
+        
+        .option:hover {
+            background-color: #f8fafc;
+            transform: translateY(-2px);
+        }
+        
+        .option.correct {
+            background-color: #10b981;
+            color: white;
+            border-color: #10b981;
+        }
+        
+        .option.incorrect {
+            background-color: #ef4444;
+            color: white;
+            border-color: #ef4444;
+        }
+        
+        .timer {
+            width: 100%;
+            height: 6px;
+            background-color: #e2e8f0;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+        
+        .timer-bar {
+            height: 100%;
+            background-color: #3b82f6;
+            border-radius: 3px;
+            transition: width 0.1s linear;
+        }
+        
+        .btn {
+            transition: all 0.3s ease;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+        
+        .btn:active {
+            transform: translateY(0);
+        }
+        
+        .explanation {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+        }
+        
+        .explanation.show {
+            max-height: 500px;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease forwards;
+        }
+        
+        .score-animation {
+            animation: pulse 0.5s ease;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+    <div class="background"></div>
+    
+    <header class="navbar">
+        <div class="navbar__container">
+            <a href="index.html" class="navbar__brand">PrepZone</a>
+            <button class="navbar__toggle md:hidden" id="navbarToggle" aria-label="Toggle navigation" aria-controls="navbarMenu" aria-expanded="false">
+                <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+            </button>
+            <nav id="navbarMenu" class="navbar__menu" role="navigation" aria-labelledby="navbarToggle">
+                <ul class="navbar__list">
+                    <li class="navbar__item"><a href="index.html" class="navbar__link">Home</a></li>
+                    <li class="navbar__item"><a href="about us.html" class="navbar__link">About us</a></li>
+                    <li class="navbar__item"><a href="subjects.html" class="navbar__link">Subjects</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="quiz-container p-6 fade-in">
+        <div class="flex justify-between items-center mb-6">
+            <h1 class="text-2xl font-bold text-purple-800">Ethiopian Physics Grade 11</h1>
+            <div class="text-lg font-semibold">
+                Score: <span id="score" class="text-purple-600">0</span>/<span id="total">10</span>
+            </div>
+        </div>
+        
+        <div class="timer mb-4">
+            <div class="timer-bar" id="timer-bar"></div>
+        </div>
+        
+        <div class="mb-4">
+            <span class="text-sm text-gray-500">Question <span id="current-question">1</span>/10</span>
+        </div>
+        
+        <div id="question-container">
+            <h2 id="question-text" class="text-xl font-medium mb-4"></h2>
+            
+            <div id="options-container" class="space-y-3 mb-6">
+            </div>
+            
+            <div id="explanation-container" class="explanation bg-gray-50 p-4 rounded-lg mb-6">
+                <h3 class="font-semibold text-gray-700">Explanation:</h3>
+                <p id="explanation-text" class="text-gray-600"></p>
+            </div>
+            
+            <div class="flex justify-between">
+                <button id="prev-btn" class="btn bg-gray-200 text-gray-700 px-4 py-2 rounded-lg font-medium disabled:opacity-50">Previous</button>
+                <button id="next-btn" class="btn bg-purple-600 text-white px-4 py-2 rounded-lg font-medium">Next</button>
+            </div>
+        </div>
+        
+        <div id="results-container" class="text-center py-8 hidden">
+            <h2 class="text-2xl font-bold mb-4">Quiz Completed!</h2>
+            <p class="text-xl mb-6">Your final score: <span id="final-score" class="font-bold text-purple-600"></span>/10</p>
+            <button id="restart-btn" class="btn bg-purple-600 text-white px-6 py-3 rounded-lg font-medium">Restart Quiz</button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const questions = [
+                {
+                    question: "Which of the following is the SI unit of force?",
+                    options: ["Joule", "Newton", "Watt", "Pascal"],
+                    correctAnswer: 1,
+                    explanation: "The SI unit of force is the Newton (N). It is defined as the force needed to accelerate a mass of one kilogram at a rate of one meter per second squared."
+                },
+                {
+                    question: "What is the relationship between mass and weight?",
+                    options: ["Weight = mass × acceleration due to gravity", "Mass = weight × acceleration due to gravity", "Weight = mass / acceleration due to gravity", "Mass and weight are the same"],
+                    correctAnswer: 0,
+                    explanation: "Weight is the force exerted on an object due to gravity. The relationship is Weight = mass × acceleration due to gravity (W = mg)."
+                },
+                {
+                    question: "Which of the following is a scalar quantity?",
+                    options: ["Velocity", "Displacement", "Force", "Temperature"],
+                    correctAnswer: 3,
+                    explanation: "Temperature is a scalar quantity because it has magnitude only, without direction. Velocity, displacement, and force are all vector quantities that have both magnitude and direction."
+                },
+                {
+                    question: "According to Newton's Second Law of Motion, force is equal to:",
+                    options: ["Mass × Velocity", "Mass × Acceleration", "Mass / Acceleration", "Mass + Velocity"],
+                    correctAnswer: 1,
+                    explanation: "Newton's Second Law states that the force acting on an object is equal to the mass of the object multiplied by its acceleration (F = ma)."
+                },
+                {
+                    question: "What is the principle of conservation of energy?",
+                    options: ["Energy can be created but not destroyed", "Energy can be destroyed but not created", "Energy can neither be created nor destroyed, only transformed", "Energy can both be created and destroyed"],
+                    correctAnswer: 2,
+                    explanation: "The principle of conservation of energy states that energy can neither be created nor destroyed, only transformed from one form to another or transferred from one object to another."
+                },
+                {
+                    question: "Which of the following is true about projectile motion?",
+                    options: ["Horizontal acceleration is equal to g", "Vertical acceleration is zero", "Horizontal velocity remains constant (ignoring air resistance)", "Vertical velocity remains constant"],
+                    correctAnswer: 2,
+                    explanation: "In projectile motion, the horizontal velocity remains constant (ignoring air resistance) because there is no horizontal force acting on the projectile. The vertical motion is affected by gravity."
+                },
+                {
+                    question: "What is the formula for kinetic energy?",
+                    options: ["KE = mgh", "KE = ½mv²", "KE = mv", "KE = m/v²"],
+                    correctAnswer: 1,
+                    explanation: "The formula for kinetic energy is KE = ½mv², where m is the mass of the object and v is its velocity."
+                },
+                {
+                    question: "Which law of thermodynamics states that heat flows from a body at higher temperature to a body at lower temperature?",
+                    options: ["Zeroth law", "First law", "Second law", "Third law"],
+                    correctAnswer: 2,
+                    explanation: "The Second Law of Thermodynamics states that heat flows spontaneously from a body at higher temperature to a body at lower temperature, and not in the reverse direction."
+                },
+                {
+                    question: "What is the relationship between frequency (f) and wavelength (λ) of a wave?",
+                    options: ["f = λ/v", "f = v/λ", "f = λv", "f = 1/λ"],
+                    correctAnswer: 1,
+                    explanation: "The relationship between frequency and wavelength is f = v/λ, where v is the wave velocity. This means frequency and wavelength are inversely proportional."
+                },
+                {
+                    question: "Which of the following is NOT a type of electromagnetic wave?",
+                    options: ["X-rays", "Sound waves", "Ultraviolet rays", "Infrared rays"],
+                    correctAnswer: 1,
+                    explanation: "Sound waves are mechanical waves that require a medium to travel through, unlike electromagnetic waves which can travel through vacuum. X-rays, ultraviolet rays, and infrared rays are all types of electromagnetic waves."
+                }
+            ];
+
+            let currentQuestionIndex = 0;
+            let score = 0;
+            let timer;
+            let timeLeft = 30;
+            let answered = false;
+            let answeredQuestions = new Array(questions.length).fill(false);
+
+            const questionText = document.getElementById('question-text');
+            const optionsContainer = document.getElementById('options-container');
+            const explanationContainer = document.getElementById('explanation-container');
+            const explanationText = document.getElementById('explanation-text');
+            const prevBtn = document.getElementById('prev-btn');
+            const nextBtn = document.getElementById('next-btn');
+            const currentQuestionElement = document.getElementById('current-question');
+            const scoreElement = document.getElementById('score');
+            const timerBar = document.getElementById('timer-bar');
+            const questionContainer = document.getElementById('question-container');
+            const resultsContainer = document.getElementById('results-container');
+            const finalScoreElement = document.getElementById('final-score');
+            const restartBtn = document.getElementById('restart-btn');
+
+            function loadQuestion(index) {
+                clearInterval(timer);
+                answered = answeredQuestions[index];
+                
+                const question = questions[index];
+                questionText.textContent = question.question;
+                currentQuestionElement.textContent = index + 1;
+                
+                optionsContainer.innerHTML = '';
+                question.options.forEach((option, i) => {
+                    const optionElement = document.createElement('div');
+                    optionElement.className = 'option p-3 rounded-lg';
+                    
+                    if (answered) {
+                        if (i === question.correctAnswer) {
+                            optionElement.classList.add('correct');
+                        } else if (document.querySelector(`.selected-${index}`) && 
+                                  document.querySelector(`.selected-${index}`).dataset.index == i) {
+                            optionElement.classList.add('incorrect');
+                        }
+                    }
+                    
+                    optionElement.textContent = option;
+                    optionElement.dataset.index = i;
+                    
+                    if (answered && document.querySelector(`.selected-${index}`) && 
+                        document.querySelector(`.selected-${index}`).dataset.index == i) {
+                        optionElement.classList.add(`selected-${index}`);
+                    }
+                    
+                    optionElement.addEventListener('click', () => selectOption(optionElement, i));
+                    optionsContainer.appendChild(optionElement);
+                });
+                
+                explanationText.textContent = question.explanation;
+                
+                if (answered) {
+                    explanationContainer.classList.add('show');
+                } else {
+                    explanationContainer.classList.remove('show');
+                    startTimer();
+                }
+                
+                prevBtn.disabled = index === 0;
+                
+                if (index === questions.length - 1) {
+                    nextBtn.textContent = 'Finish';
+                } else {
+                    nextBtn.textContent = 'Next';
+                }
+            }
+
+            function selectOption(optionElement, optionIndex) {
+                if (answered) return;
+                
+                answered = true;
+                answeredQuestions[currentQuestionIndex] = true;
+                clearInterval(timer);
+                
+                const correctIndex = questions[currentQuestionIndex].correctAnswer;
+                
+                optionElement.classList.add(`selected-${currentQuestionIndex}`);
+                
+                if (optionIndex === correctIndex) {
+                    optionElement.classList.add('correct');
+                    score++;
+                    scoreElement.textContent = score;
+                    scoreElement.classList.add('score-animation');
+                    setTimeout(() => scoreElement.classList.remove('score-animation'), 500);
+                } else {
+                    optionElement.classList.add('incorrect');
+                    const options = optionsContainer.children;
+                    for (let i = 0; i < options.length; i++) {
+                        if (parseInt(options[i].dataset.index) === correctIndex) {
+                            options[i].classList.add('correct');
+                            break;
+                        }
+                    }
+                }
+                
+                explanationContainer.classList.add('show');
+            }
+
+            function startTimer() {
+                timeLeft = 30;
+                timerBar.style.width = '100%';
+                
+                timer = setInterval(() => {
+                    timeLeft--;
+                    const percentage = (timeLeft / 30) * 100;
+                    timerBar.style.width = `${percentage}%`;
+                    
+                    if (timeLeft <= 5) {
+                        timerBar.style.backgroundColor = '#ef4444';
+                    } else {
+                        timerBar.style.backgroundColor = '#3b82f6';
+                    }
+                    
+                    if (timeLeft <= 0) {
+                        clearInterval(timer);
+                        const correctIndex = questions[currentQuestionIndex].correctAnswer;
+                        const options = optionsContainer.children;
+                        
+                        for (let i = 0; i < options.length; i++) {
+                            if (parseInt(options[i].dataset.index) === correctIndex) {
+                                options[i].classList.add('correct');
+                            }
+                        }
+                        
+                        answered = true;
+                        answeredQuestions[currentQuestionIndex] = true;
+                        explanationContainer.classList.add('show');
+                    }
+                }, 1000);
+            }
+
+            function nextQuestion() {
+                if (currentQuestionIndex < questions.length - 1) {
+                    currentQuestionIndex++;
+                    loadQuestion(currentQuestionIndex);
+                } else {
+                    showResults();
+                }
+            }
+
+            function prevQuestion() {
+                if (currentQuestionIndex > 0) {
+                    currentQuestionIndex--;
+                    loadQuestion(currentQuestionIndex);
+                }
+            }
+
+            function showResults() {
+                questionContainer.classList.add('hidden');
+                resultsContainer.classList.remove('hidden');
+                finalScoreElement.textContent = score;
+            }
+
+            function restartQuiz() {
+                currentQuestionIndex = 0;
+                score = 0;
+                answeredQuestions = new Array(questions.length).fill(false);
+                scoreElement.textContent = score;
+                
+                questionContainer.classList.remove('hidden');
+                resultsContainer.classList.add('hidden');
+                
+                loadQuestion(currentQuestionIndex);
+            }
+
+            prevBtn.addEventListener('click', prevQuestion);
+            nextBtn.addEventListener('click', nextQuestion);
+            restartBtn.addEventListener('click', restartQuiz);
+
+            loadQuestion(currentQuestionIndex);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ICT  Quiz</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        :root {
+            --color-background: #fff;
+            --color-text: #2c3e50;
+            --color-primary: #e74c3c;
+            --color-primary-darker: #c0392b; 
+            --color-secondary: #3498db;
+            --color-highlight-bg: #f2f5f7;
+            --font-family-sans-serif: "Nunito", system-ui, -apple-system, sans-serif;
+            --font-weight-bold: 700;
+            --navbar-height: 80px;
+            --navbar-padding: 1.5rem;
+            --container-width: 1140px;
+            --transition-speed: 0.3s;
+            --transition-bounce: cubic-bezier(0.68, -0.55, 0.27, 1.55);
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@500;700&display=swap');
+        
+        *, *::before, *::after { box-sizing: border-box; }
+
+        body {
+            margin: 0; font-family: var(--font-family-sans-serif);
+            font-size: 1rem; font-weight: 500; line-height: 1.6;
+            color: var(--color-text); background-color: var(--color-background);
+            baclground : url(homebg.jpg);
+        }
+        
+        
+        ul { list-style: none; margin: 0; padding: 0; }
+        a { text-decoration: none; color: inherit; }
+
+		.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: var(--navbar-height); 
+    display: flex; 
+    align-items: center;
+    background-color: rgba(15, 23, 42, 0.9); 
+    backdrop-filter: blur(10px); 
+    border-bottom: 2px solid var(--color-highlight-bg);
+    z-index: 1000;
+	background: transparent;
+}
+        .navbar__container {
+            display: flex; justify-content: space-between; align-items: center;
+            width: 100%; max-width: var(--container-width);
+            margin: 0 auto; padding: 0 var(--navbar-padding);
+        }
+        .navbar__brand { font-size: 1.75rem; font-weight: var(--font-weight-bold); color: var(--color-primary); }
+        .navbar__toggle { display: block; border: none; padding: 0.5rem; background: transparent; cursor: pointer; z-index: 1001; }
+        .navbar__toggle .bar { display: block; width: 25px; height: 3px; margin: 5px auto; background-color: var(--color-text); border-radius: 3px; transition: all var(--transition-speed) var(--transition-bounce); }
+        
+        .navbar__toggle.is-active .bar:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+        .navbar__toggle.is-active .bar:nth-child(2) { opacity: 0; }
+        .navbar__toggle.is-active .bar:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+        
+        .navbar__menu { display: none; flex-direction: column; width: 100%; position: absolute; top: var(--navbar-height); left: 0; background-color: var(--color-background); border-bottom: 2px solid var(--color-highlight-bg); box-shadow: 0 10px 20px rgba(0,0,0,0.04); z-index: 999; }
+        .navbar__menu.is-active { display: flex; }
+        .navbar__item { text-align: center; }
+        .navbar__link { display: block; padding: 1.5rem; font-weight: var(--font-weight-bold); transition: background-color var(--transition-speed) ease; }
+        .navbar__link:hover, .navbar__link:focus { background-color: var(--color-highlight-bg); }
+        :is(.navbar__toggle, .navbar__link):focus-visible { outline: 3px solid var(--color-secondary); outline-offset: 2px; }
+
+        @media (min-width: 768px) {
+            .navbar__toggle { display: none; }
+            .navbar__menu { display: flex; flex-direction: row; align-items: center; position: static; width: auto; background: none; border: none; box-shadow: none; }
+            .navbar__list { display: flex; align-items: center; gap: 0.5rem; }
+            .navbar__link { padding: 0.5rem 1rem; position: relative; }
+            
+            
+            .navbar__link:not(.navbar__link--cta):hover, 
+            .navbar__link:not(.navbar__link--cta):focus { background-color: transparent; }
+            
+            
+            .navbar__link:not(.navbar__link--cta)::after {
+                content: ''; position: absolute; bottom: 0; left: 50%; width: 0;
+                height: 3px; background-color: var(--color-secondary);
+                transition: all var(--transition-speed) ease; transform: translateX(-50%);
+            }
+            .navbar__link:not(.navbar__link--cta):hover::after, .navbar__link:not(.navbar__link--cta):focus::after { width: 100%; }
+
+            
+            .navbar__item--cta { margin-left: 1rem; }
+            .navbar__link--cta {
+                background-color: var(--color-primary); color: #fff;
+                padding: 0.75rem 1.5rem; border-radius: 50px;
+                transition: transform var(--transition-speed) var(--transition-bounce), 
+                            background-color var(--transition-speed) ease;
+            }
+            .navbar__item {
+              color:#ffffff;
+            }
+            .navbar__link--cta:hover, .navbar__link--cta:focus {
+                background-color: var(--color-primary);
+                transform: scale(1.1);
+            }
+        }
+        
+        
+        @media (prefers-reduced-motion: reduce) {
+            
+            .navbar__toggle .bar, .navbar__link:not(.navbar__link--cta)::after, .navbar__link--cta { transition: none; }
+            
+            .navbar__link:not(.navbar__link--cta):hover::after, .navbar__link:not(.navbar__link--cta):focus::after { width: 100%; }
+            
+            .navbar__link--cta:hover, .navbar__link--cta:focus {
+                transform: none;
+                background-color: var(--color-primary-darker);
+            }
+        }
+        
+                header {
+  background-color: rgba(15, 23, 42, 0.9); 
+  backdrop-filter: blur(10px);             
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1); 
+  position: sticky;                        
+  top: 0;
+  width: 100%;
+  padding: 15px 50px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 1000;                           
+}
+                .background {
+                background-image: url('homebg.jpg');
+                background-size: cover;
+                background-position: center;
+                filter: blur(5px);
+                position: absolute;
+                height: 100%;
+                width: 100%;
+                z-index: -1;
+                }
+                body {
+                background:url('homebg.jpg');
+                color: #333;
+                min-height: 100vh;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                padding: 20px;
+                }
+                .quiz-container {
+                background-color: white;
+                border-radius: 1rem;
+                box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+                }
+                .option {
+                transition: all 0.3s ease;
+                cursor: pointer;
+                border: 2px solid #e2e8f0;
+                }
+                .option:hover {
+                border-color: #4f46e5;
+                background-color: #f5f7ff;
+                }
+                .option.correct {
+                background-color: #d1fae5;
+                border-color: #10b981;
+                color: #065f46;
+                }
+                .option.incorrect {
+                background-color: #fee2e2;
+                border-color: #ef4444;
+                color: #7f1d1d;
+                }
+                .progress-bar {
+                height: 8px;
+                transition: width 0.3s ease;
+                }
+                .btn {
+                transition: all 0.3s ease;
+                }
+                .btn:hover {
+                transform: translateY(-2px);
+                }
+                .btn:active {
+                transform: translateY(0);
+                }
+                .timer {
+                transition: all 0.3s ease;
+                }
+                .timer.warning {
+                color: #f59e0b;
+                }
+                .timer.danger {
+                color: #ef4444;
+                }
+                .explanation {
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.5s ease;
+                }
+                .explanation.show {
+                max-height: 500px;
+                }
+                @keyframes fadeIn {
+                from { opacity: 0; transform: translateY(20px); }
+                to { opacity: 1; transform: translateY(0); }
+                }
+                .fade-in {
+                animation: fadeIn 0.5s ease forwards;
+                }
+                @keyframes pulse {
+                0% { transform: scale(1); }
+                50% { transform: scale(1.05); }
+                100% { transform: scale(1); }
+                }
+                .pulse {
+                animation: pulse 0.5s ease;
+                }
+                .result-container {
+                display: none;
+                }
+
+</style>
+</head>
+<body class="p-4 md:p-8">
+  <div class="background"></div>
+    <header class="navbar">
+        <div class="navbar__container">
+            <a href="index.html" class="navbar__brand">PrepZone</a>
+            <button class="navbar__toggle" id="navbarToggle" aria-label="Toggle navigation" aria-controls="navbarMenu" aria-expanded="false">
+                <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+            </button>
+            <nav id="navbarMenu" class="navbar__menu" role="navigation" aria-labelledby="navbarToggle">
+                <ul class="navbar__list">
+                    <li class="navbar__item"><a href="index.html" class="navbar__link">Home</a></li>
+                    <li class="navbar__item"><a href="about us.html" class="navbar__link">About us</a></li>
+                    <li class="navbar__item"><a href="subjects.html" class="navbar__link">Subjects</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+  <div class="max-w-3xl mx-auto">
+    <div id="start-screen" class="quiz-container p-8 text-center fade-in">
+      <h2 class="text-2xl font-bold text-gray-800 mb-4">Ready to Test Your Knowledge?</h2>
+      <p class="text-gray-600 mb-6">This quiz contains 10 multiple-choice questions about ICT . You have 30 seconds to answer each question.</p>
+      <button id="start-btn" class="btn bg-indigo-600 text-white font-semibold py-3 px-8 rounded-lg shadow-lg hover:bg-indigo-700">
+        Start Quiz
+      </button>
+    </div>
+    <div id="quiz-container" class="quiz-container p-6 md:p-8 hidden">
+      <div class="flex justify-between items-center mb-6">
+        <div>
+          <span class="text-lg font-semibold text-indigo-800">Question <span id="current-question">1</span>/10</span>
+        </div>
+        <div class="timer text-xl font-bold" id="timer">30</div>
+      </div>
+      <div class="w-full bg-gray-200 rounded-full h-2 mb-6">
+        <div class="progress-bar bg-indigo-600 rounded-full" style="width: 10%"></div>
+      </div>
+      <div class="mb-6">
+        <h2 id="question" class="text-xl md:text-2xl font-semibold text-gray-800 mb-2"></h2>
+      </div>
+      <div id="options" class="space-y-3 mb-6">
+      </div>
+      <div id="explanation-container" class="explanation bg-blue-50 rounded-lg p-4 mb-6">
+        <h3 class="font-semibold text-blue-800 mb-2">Explanation:</h3>
+        <p id="explanation" class="text-blue-700"></p>
+      </div>
+      <div class="flex justify-between mt-6">
+        <button id="prev-btn" class="btn bg-gray-200 text-gray-700 font-medium py-2 px-4 rounded-lg disabled:opacity-50 disabled:cursor-not-allowed">
+          Previous
+        </button>
+        <button id="next-btn" class="btn bg-indigo-600 text-white font-medium py-2 px-6 rounded-lg disabled:opacity-50 disabled:cursor-not-allowed">
+          Next
+        </button>
+      </div>
+    </div>
+    <div id="result-container" class="result-container quiz-container p-8 text-center">
+      <h2 class="text-2xl font-bold text-gray-800 mb-4">Quiz Completed!</h2>
+      <div class="mb-6">
+        <div class="text-5xl font-bold text-indigo-600 mb-2"><span id="score">0</span>/10</div>
+        <p class="text-gray-600">Your Score</p>
+      </div>
+      <div class="mb-8">
+        <div class="w-full bg-gray-200 rounded-full h-4 mb-2">
+          <div id="score-bar" class="bg-indigo-600 rounded-full h-4" style="width: 0%"></div>
+        </div>
+        <p id="score-message" class="text-gray-700 font-medium"></p>
+      </div>
+      <button id="restart-btn" class="btn bg-indigo-600 text-white font-semibold py-3 px-8 rounded-lg shadow-lg hover:bg-indigo-700">
+        Restart Quiz
+      </button>
+    </div>
+  </div>
+
+
+    <script>
+        const quizData = [
+            {
+                question: "What is the main purpose of a database management system (DBMS)?",
+                options: [
+                    "To create websites",
+                    "To manage and organize data efficiently",
+                    "To design graphics",
+                    "To connect to the internet"
+                ],
+                correct: 1,
+                explanation: "A Database Management System (DBMS) is software designed to store, retrieve, define, and manage data in a database. Its main purpose is to manage and organize data efficiently, allowing for easy access, manipulation, and administration of databases."
+            },
+            {
+                question: "Which of the following is NOT a type of database model?",
+                options: [
+                    "Relational model",
+                    "Hierarchical model",
+                    "Network model",
+                    "Systematic model"
+                ],
+                correct: 3,
+                explanation: "The common database models are Relational, Hierarchical, Network, Object-oriented, and NoSQL. 'Systematic model' is not a recognized database model in database management systems."
+            },
+            {
+                question: "What does SQL stand for?",
+                options: [
+                    "Structured Query Language",
+                    "Simple Query Language",
+                    "Standard Question Language",
+                    "System Quality Language"
+                ],
+                correct: 0,
+                explanation: "SQL stands for Structured Query Language. It is a standard programming language specifically designed for managing and manipulating relational databases."
+            },
+            {
+                question: "Which of the following is an example of a relational database management system?",
+                options: [
+                    "Microsoft Word",
+                    "Adobe Photoshop",
+                    "MySQL",
+                    "Windows Explorer"
+                ],
+                correct: 2,
+                explanation: "MySQL is a popular open-source relational database management system (RDBMS). Microsoft Word is a word processor, Adobe Photoshop is an image editing software, and Windows Explorer is a file manager."
+            },
+            {
+                question: "What is a primary key in a database?",
+                options: [
+                    "The first column in any table",
+                    "A unique identifier for each record in a table",
+                    "The password to access the database",
+                    "The main table in a database"
+                ],
+                correct: 1,
+                explanation: "A primary key is a field or combination of fields that uniquely identifies each record in a database table. It ensures that each row in a table can be uniquely identified and helps establish relationships between tables."
+            },
+            {
+                question: "Which statement is used to retrieve data from a database?",
+                options: [
+                    "GET",
+                    "RETRIEVE",
+                    "SELECT",
+                    "EXTRACT"
+                ],
+                correct: 2,
+                explanation: "The SELECT statement is used to retrieve data from a database. It is one of the most common SQL commands and allows you to specify which columns you want to retrieve and from which tables."
+            },
+            {
+                question: "What is the purpose of normalization in database design?",
+                options: [
+                    "To increase the size of the database",
+                    "To reduce data redundancy and improve data integrity",
+                    "To make the database more complex",
+                    "To delete unnecessary data"
+                ],
+                correct: 1,
+                explanation: "Normalization is the process of organizing data in a database to reduce redundancy and improve data integrity. It involves dividing large tables into smaller, related tables and defining relationships between them."
+            },
+            {
+                question: "Which of the following is NOT a common database operation?",
+                options: [
+                    "INSERT",
+                    "UPDATE",
+                    "DELETE",
+                    "MEMORIZE"
+                ],
+                correct: 3,
+                explanation: "Common database operations include INSERT (add new data), UPDATE (modify existing data), DELETE (remove data), and SELECT (retrieve data). MEMORIZE is not a standard database operation."
+            },
+            {
+                question: "What is a foreign key in a database?",
+                options: [
+                    "A key used to access databases in foreign countries",
+                    "A field that links to the primary key of another table",
+                    "A backup key used when the primary key fails",
+                    "A key written in a foreign language"
+                ],
+                correct: 1,
+                explanation: "A foreign key is a field (or collection of fields) in one table that refers to the primary key in another table. It creates a link between the two tables and helps maintain referential integrity in the database."
+            },
+            {
+                question: "Which of the following best describes a NoSQL database?",
+                options: [
+                    "A database that doesn't use any query language",
+                    "A database that only stores numerical data",
+                    "A database that provides a mechanism for storage and retrieval of data that is modeled differently from the tabular relations used in relational databases",
+                    "A database that can only be accessed locally"
+                ],
+                correct: 2,
+                explanation: "NoSQL (Not Only SQL) databases are designed to handle various data models including document, key-value, wide-column, and graph formats. Unlike relational databases, they don't rely on a fixed schema of tables and don't exclusively use SQL for querying."
+            }
+        ];
+
+const startScreen = document.getElementById('start-screen');
+const quizContainer = document.getElementById('quiz-container');
+const resultContainer = document.getElementById('result-container');
+const questionElement = document.getElementById('question');
+const optionsContainer = document.getElementById('options');
+const explanationContainer = document.getElementById('explanation-container');
+const explanationElement = document.getElementById('explanation');
+const currentQuestionElement = document.getElementById('current-question');
+const prevButton = document.getElementById('prev-btn');
+const nextButton = document.getElementById('next-btn');
+const startButton = document.getElementById('start-btn');
+const restartButton = document.getElementById('restart-btn');
+const timerElement = document.getElementById('timer');
+const progressBar = document.querySelector('.progress-bar');
+const scoreElement = document.getElementById('score');
+const scoreBar = document.getElementById('score-bar');
+const scoreMessage = document.getElementById('score-message');
+
+let currentQuestion = 0;
+let score = 0;
+let answered = Array(quizData.length).fill(false);
+let timer;
+let timeLeft = 30;
+let userAnswers = Array(quizData.length).fill(null);
+
+function initQuiz() {
+    currentQuestion = 0;
+    score = 0;
+    answered = Array(quizData.length).fill(false);
+    userAnswers = Array(quizData.length).fill(null);
+    
+    startScreen.classList.add('hidden');
+    resultContainer.style.display = 'none';
+    quizContainer.classList.remove('hidden');
+    quizContainer.classList.add('fade-in');
+    
+    loadQuestion();
+}
+
+function loadQuestion() {
+    clearInterval(timer);
+    timeLeft = 30;
+    updateTimer();
+    startTimer();
+    
+    const question = quizData[currentQuestion];
+    questionElement.textContent = question.question;
+    
+    currentQuestionElement.textContent = currentQuestion + 1;
+    progressBar.style.width = `${((currentQuestion + 1) / quizData.length) * 100}%`;
+    
+    optionsContainer.innerHTML = '';
+    
+    question.options.forEach((option, index) => {
+        const optionElement = document.createElement('div');
+        optionElement.className = 'option p-4 rounded-lg';
+        
+        if (answered[currentQuestion]) {
+            if (index === question.correct) {
+                optionElement.classList.add('correct');
+            } else if (index === userAnswers[currentQuestion] && index !== question.correct) {
+                optionElement.classList.add('incorrect');
+            }
+            optionElement.style.pointerEvents = 'none';
+        }
+        
+        optionElement.innerHTML = `
+            <div class="flex items-center">
+                <span class="w-8 h-8 flex items-center justify-center rounded-full bg-indigo-100 text-indigo-800 font-medium mr-3">
+                    ${String.fromCharCode(65 + index)}
+                </span>
+                <span>${option}</span>
+            </div>
+        `;
+        
+        optionElement.addEventListener('click', () => selectOption(index));
+        optionsContainer.appendChild(optionElement);
+    });
+    
+    if (answered[currentQuestion]) {
+        explanationElement.textContent = question.explanation;
+        explanationContainer.classList.add('show');
+    } else {
+        explanationContainer.classList.remove('show');
+    }
+    
+    prevButton.disabled = currentQuestion === 0;
+    nextButton.disabled = !answered[currentQuestion];
+    nextButton.textContent = currentQuestion === quizData.length - 1 ? "Finish" : "Next";
+}
+
+function selectOption(selectedIndex) {
+    if (answered[currentQuestion]) return;
+    
+    clearInterval(timer);
+    answered[currentQuestion] = true;
+    userAnswers[currentQuestion] = selectedIndex;
+    
+    const question = quizData[currentQuestion];
+    const options = document.querySelectorAll('.option');
+    
+    if (selectedIndex === question.correct) {
+        score++;
+        options[selectedIndex].classList.add('correct');
+        options[selectedIndex].classList.add('pulse');
+    } else {
+        options[selectedIndex].classList.add('incorrect');
+        options[selectedIndex].classList.add('pulse');
+        options[question.correct].classList.add('correct');
+    }
+    
+    explanationElement.textContent = question.explanation;
+    explanationContainer.classList.add('show');
+    
+    if (currentQuestion < quizData.length - 1) {
+        setTimeout(() => {
+            nextQuestion();
+        }, 2000);
+    } else {
+        nextButton.textContent = "Show Results";
+        nextButton.disabled = false;
+    }
+}
+
+function startTimer() {
+    updateTimer();
+    timer = setInterval(() => {
+        timeLeft--;
+        updateTimer();
+        
+        if (timeLeft <= 0) {
+            clearInterval(timer);
+            if (!answered[currentQuestion]) {
+                answered[currentQuestion] = true;
+                userAnswers[currentQuestion] = -1;
+                
+                const options = document.querySelectorAll('.option');
+                const question = quizData[currentQuestion];
+                
+                options[question.correct].classList.add('correct');
+                
+                explanationElement.textContent = question.explanation;
+                explanationContainer.classList.add('show');
+                
+                if (currentQuestion < quizData.length - 1) {
+                    setTimeout(() => {
+                        nextQuestion();
+                    }, 2000);
+                } else {
+                    nextButton.textContent = "Show Results";
+                    nextButton.disabled = false;
+                }
+            }
+        }
+    }, 1000);
+}
+
+function updateTimer() {
+    timerElement.textContent = timeLeft;
+    if (timeLeft <= 10) {
+        timerElement.classList.add('warning');
+    }
+    if (timeLeft <= 5) {
+        timerElement.classList.remove('warning');
+        timerElement.classList.add('danger');
+    }
+    if (timeLeft > 10) {
+        timerElement.classList.remove('warning', 'danger');
+    }
+}
+
+function nextQuestion() {
+    if (currentQuestion < quizData.length - 1) {
+        currentQuestion++;
+        loadQuestion();
+    } else {
+        showResults();
+    }
+}
+
+function prevQuestion() {
+    if (currentQuestion > 0) {
+        currentQuestion--;
+        loadQuestion();
+    }
+}
+
+function showResults() {
+    clearInterval(timer);
+    quizContainer.classList.add('hidden');
+    resultContainer.style.display = 'block';
+    resultContainer.classList.add('fade-in');
+    
+    scoreElement.textContent = score;
+    scoreBar.style.width = `${(score / quizData.length) * 100}%`;
+    
+    if (score === quizData.length) {
+        scoreMessage.textContent = "Perfect! You're an ICT expert!";
+    } else if (score >= quizData.length * 0.8) {
+        scoreMessage.textContent = "Excellent! You have a strong understanding of ICT concepts.";
+    } else if (score >= quizData.length * 0.6) {
+        scoreMessage.textContent = "Good job! You have a decent grasp of ICT fundamentals.";
+    } else if (score >= quizData.length * 0.4) {
+        scoreMessage.textContent = "Not bad, but there's room for improvement.";
+    } else {
+        scoreMessage.textContent = "You might need to review the ICT Unit 6 material again.";
+    }
+}
+
+startButton.addEventListener('click', initQuiz);
+nextButton.addEventListener('click', nextQuestion);
+prevButton.addEventListener('click', prevQuestion);
+restartButton.addEventListener('click', () => {
+    resultContainer.style.display = 'none';
+    startScreen.classList.remove('hidden');
+});
+</script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'94eac8cc032ce1d1',t:'MTc0OTc0NjM2Ny4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

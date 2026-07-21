@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biology Quiz</title>
+    
+    <style>
+       :root {
+            --color-background: #fff;
+            --color-text: #2c3e50;
+            --color-primary: #f97316; 
+            --color-primary-darker: #c0392b; 
+            --color-secondary: #3498db;
+            --color-highlight-bg: #f2f5f7;
+            --font-family-sans-serif: "Nunito", system-ui, -apple-system, sans-serif;
+            --font-weight-bold: 700;
+            --navbar-height: 80px;
+            --navbar-padding: 1.5rem;
+            --container-width: 1140px;
+            --transition-speed: 0.3s;
+            --transition-bounce: cubic-bezier(0.68, -0.55, 0.27, 1.55);
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@500;700&display=swap');
+        
+        *, *::before, *::after { box-sizing: border-box; }
+
+        body {
+            margin: 0; 
+            font-family: var(--font-family-sans-serif);
+            font-size: 1rem; 
+            font-weight: 500; 
+            line-height: 1.6;
+            color: #333; 
+            background-color: var(--color-background);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 0; 
+        }
+        
+        ul { list-style: none; margin: 0; padding: 0; }
+        a { text-decoration: none; color: inherit; }
+
+        .navbar {
+            height: var(--navbar-height); 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center;
+            background-color: rgba(15, 23, 42, 0.95); 
+            backdrop-filter: blur(10px);               
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            position: sticky; 
+            top: 0; 
+            width: 100%;
+            padding: 15px 50px;
+            z-index: 1000;
+            background: transparent;
+        }
+        .navbar__container {
+            display: flex; justify-content: space-between; align-items: center;
+            width: 100%; max-width: var(--container-width);
+            margin: 0 auto; padding: 0 var(--navbar-padding);
+        }
+        .navbar__brand { font-size: 1.75rem; font-weight: var(--font-weight-bold); color: var(--color-primary); }
+        .navbar__toggle { display: block; border: none; padding: 0.5rem; background: transparent; cursor: pointer; z-index: 1001; }
+        .navbar__toggle .bar { display: block; width: 25px; height: 3px; margin: 5px auto; background-color: #fff; border-radius: 3px; transition: all var(--transition-speed) var(--transition-bounce); }
+        
+        .navbar__toggle.is-active .bar:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+        .navbar__toggle.is-active .bar:nth-child(2) { opacity: 0; }
+        .navbar__toggle.is-active .bar:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+        
+        .navbar__menu { display: none; flex-direction: column; width: 100%; position: absolute; top: var(--navbar-height); left: 0; background-color: rgba(15, 23, 42, 0.95); border-bottom: 2px solid var(--color-highlight-bg); box-shadow: 0 10px 20px rgba(0,0,0,0.04); z-index: 999; }
+        .navbar__menu.is-active { display: flex; }
+        .navbar__item { text-align: center; }
+        
+        .navbar__link { 
+            display: block; 
+            padding: 1.5rem; 
+            font-weight: var(--font-weight-bold); 
+            color: #ffffff; 
+            transition: color var(--transition-speed) ease, background-color var(--transition-speed) ease; 
+        }
+        .navbar__link:hover, .navbar__link:focus { color: var(--color-primary); background-color: rgba(255, 255, 255, 0.05); }
+
+        @media (min-width: 768px) {
+            .navbar__toggle { display: none; }
+            .navbar__menu { display: flex; flex-direction: row; align-items: center; position: static; width: auto; background: none; border: none; box-shadow: none; }
+            .navbar__list { display: flex; align-items: center; gap: 0.5rem; }
+            .navbar__link { padding: 0.5rem 1rem; position: relative; color: #ffffff; }
+            .navbar__link:hover, .navbar__link:focus { color: var(--color-primary); }
+            
+            .navbar__link:not(.navbar__link--cta):hover, 
+            .navbar__link:not(.navbar__link--cta):focus { background-color: transparent; }
+            
+            .navbar__link:not(.navbar__link--cta)::after {
+                content: ''; position: absolute; bottom: 0; left: 50%; width: 0;
+                height: 3px; background-color: var(--color-primary);
+                transition: all var(--transition-speed) ease; transform: translateX(-50%);
+            }
+            .navbar__link:not(.navbar__link--cta):hover::after, .navbar__link:not(.navbar__link--cta):focus::after { width: 100%; }
+
+            .navbar__item--cta { margin-left: 1rem; }
+            .navbar__link--cta {
+                background-color: var(--color-primary); color: #fff;
+                padding: 0.75rem 1.5rem; border-radius: 50px;
+            }
+        }
+
+        .background {
+            background-image: url('homebg.jpg');
+            background-size: cover;
+            background-position: center;
+            filter: blur(5px);
+            position: fixed; 
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 100%;
+            z-index: -1;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 800px;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            position: relative;
+            margin: 40px auto;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .header h1 { font-size: 1.8rem; margin-bottom: 5px; }
+        .header p { font-size: 1rem; opacity: 0.9; }
+        
+        .quiz-info {
+            display: flex;
+            justify-content: space-between;
+            background-color: var(--color-highlight-bg);
+            padding: 12px 20px;
+            color: var(--color-text);
+            font-weight: 600;
+        }
+        
+        .timer-container { display: flex; align-items: center; gap: 8px; }
+        .timer { background-color: var(--color-text); color: white; padding: 4px 10px; border-radius: 20px; font-weight: bold; }
+        
+        .progress-container { height: 6px; width: 100%; background-color: #e9ecef; }
+        .progress-bar { height: 100%; background-color: var(--color-primary); width: 10%; transition: width 0.3s ease; }
+        
+        .question-container { padding: 30px; }
+        .question { font-size: 1.2rem; margin-bottom: 20px; color: var(--color-text); font-weight: 700; }
+        
+        .options { display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 20px; }
+        
+        .option {
+            background-color: #f8f9fa;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            padding: 15px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            color: #2c3e50; 
+        }
+        
+        .option:hover { background-color: #e9ecef; transform: translateY(-2px); }
+        
+        .option.correct {
+            background-color: rgba(56, 176, 0, 0.15);
+            border-color: #38b000;
+            color: #2b8a00;
+            font-weight: 600;
+        }
+        
+        .option.incorrect {
+            background-color: rgba(217, 4, 41, 0.15);
+            border-color: #d90429;
+            color: #c92a2a;
+            font-weight: 600;
+        }
+        
+        .option-letter {
+            background-color: var(--color-secondary);
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 12px;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .option-text {
+            color: #111111 !important;
+            font-weight: 700 !important;
+        }
+        
+        .explanation {
+            background-color: #f8f9fa;
+            border-left: 4px solid var(--color-primary);
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 0 8px 8px 0;
+            display: none;
+        }
+        
+        .explanation h3 { color: var(--color-text); margin-bottom: 8px; font-size: 1.1rem; }
+        .explanation p { color: #495057; line-height: 1.5; }
+        
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            padding: 20px 30px;
+            border-top: 1px solid #e9ecef;
+        }
+        
+        .btn {
+            background-color: var(--color-secondary);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+        
+        .btn:hover { background-color: var(--color-primary); transform: translateY(-2px); }
+        .btn:disabled { background-color: #adb5bd; cursor: not-allowed; transform: none; }
+        .btn-prev { background-color: #6c757d; }
+        
+        .results { text-align: center; padding: 30px; display: none; }
+        .results h2 { color: var(--color-text); margin-bottom: 15px; }
+        
+        .score { font-size: 3rem; font-weight: bold; color: var(--color-primary); margin: 20px 0; }
+        .score-details { display: flex; justify-content: center; gap: 30px; margin-bottom: 30px; }
+        .score-item .number { font-size: 1.5rem; font-weight: bold; display: block; margin-bottom: 5px; color: var(--color-text); }
+        .score-item .label { color: #6c757d; }
+        
+        .restart-btn { background-color: var(--color-primary); padding: 12px 30px; font-size: 1.1rem; }
+        
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.05); } 100% { transform: scale(1); } }
+        
+        .fade-in { animation: fadeIn 0.5s ease forwards; }
+        .pulse { animation: pulse 0.5s ease; }
+    </style>
+</head>
+<body>
+    <div class="background"></div>
+    <header class="navbar">
+        <div class="navbar__container">
+            <a href="index.html" class="navbar__brand">PrepZone</a>
+            <button class="navbar__toggle" id="navbarToggle" aria-label="Toggle navigation" aria-controls="navbarMenu" aria-expanded="false">
+                <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+            </button>
+            <nav id="navbarMenu" class="navbar__menu" role="navigation" aria-labelledby="navbarToggle">
+                <ul class="navbar__list">
+                    <li class="navbar__item"><a href="index.html" class="navbar__link">Home</a></li>
+                    <li class="navbar__item"><a href="about us.html" class="navbar__link">About us</a></li>
+                    <li class="navbar__item"><a href="subjects.html" class="navbar__link">Subjects</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    
+    <div class="container">
+        <div class="header">
+            <h1>Biology Quiz</h1>
+            <p>Test your knowledge with this quiz</p>
+        </div>
+        
+        <div class="quiz-info">
+            <div class="question-number">Question <span id="current-question">1</span> of <span id="total-questions">10</span></div>
+            <div class="timer-container">
+                <span>Time left:</span>
+                <div class="timer" id="timer">30s</div>
+            </div>
+        </div>
+        
+        <div class="progress-container">
+            <div class="progress-bar" id="progress-bar"></div>
+        </div>
+        
+        <div class="question-container" id="question-container">
+            <div class="question" id="question-text">Loading question...</div>
+            
+            <div class="options" id="options-container"></div>
+            
+            <div class="explanation" id="explanation">
+                <h3>Explanation</h3>
+                <p id="explanation-text"></p>
+            </div>
+        </div>
+        
+        <div class="navigation">
+            <button class="btn btn-prev" id="prev-btn" disabled>Previous</button>
+            <button class="btn" id="next-btn" disabled>Next</button>
+        </div>
+        
+        <div class="results" id="results">
+            <h2>Quiz Completed!</h2>
+            <p>Here's how you performed:</p>
+            
+            <div class="score">
+                <span id="score-percentage">0%</span>
+            </div>
+            
+            <div class="score-details">
+                <div class="score-item">
+                    <span class="number" id="correct-answers">0</span>
+                    <span class="label">Correct</span>
+                </div>
+                <div class="score-item">
+                    <span class="number" id="incorrect-answers">0</span>
+                    <span class="label">Incorrect</span>
+                </div>
+                <div class="score-item">
+                    <span class="number" id="unanswered">0</span>
+                    <span class="label">Unanswered</span>
+                </div>
+            </div>
+            
+            <button class="btn restart-btn" id="restart-btn">Restart Quiz</button>
+        </div>
+    </div>
+
+    <script>
+        const quizData = [
+            {
+                question: "Which organelle is responsible for protein synthesis in a cell?",
+                options: ["Mitochondria", "Ribosome", "Golgi apparatus", "Lysosome"],
+                correctAnswer: 1,
+                explanation: "Ribosomes are the cellular organelles responsible for protein synthesis."
+            },
+            {
+                question: "Which of the following is NOT a function of the cell membrane?",
+                options: ["Controlling what enters and exits the cell", "Providing structural support to the cell", "Energy production through cellular respiration", "Cell recognition and signaling"],
+                correctAnswer: 2,
+                explanation: "Energy production through cellular respiration is primarily the function of mitochondria, not the cell membrane."
+            },
+            {
+                question: "Which of the following is a characteristic of enzymes?",
+                options: ["They are consumed in the reactions they catalyze", "They increase the activation energy of reactions", "They are specific to particular substrates", "They function best at any temperature"],
+                correctAnswer: 2,
+                explanation: "Enzymes are highly specific and can only catalyze specific reactions with specific substrates."
+            },
+            {
+                question: "Which of the following is the correct sequence of taxonomic classification from most inclusive to least inclusive?",
+                options: ["Kingdom, Phylum, Class, Order, Family, Genus, Species", "Species, Genus, Family, Order, Class, Phylum, Kingdom", "Domain, Kingdom, Phylum, Class, Order, Family, Genus", "Phylum, Kingdom, Class, Order, Family, Genus, Species"],
+                correctAnswer: 0,
+                explanation: "The correct taxonomic hierarchy from most inclusive to least inclusive is: Kingdom, Phylum, Class, Order, Family, Genus, Species."
+            },
+            {
+                question: "Which of the following is a characteristic of meiosis but not mitosis?",
+                options: ["DNA replication occurs", "Chromosomes align at the equator", "Genetic recombination through crossing over", "Cytokinesis occurs"],
+                correctAnswer: 2,
+                explanation: "Genetic recombination through crossing over is unique to meiosis and does not occur in mitosis."
+            },
+            {
+                question: "Which of the following is the main site of photosynthesis in plant cells?",
+                options: ["Mitochondria", "Chloroplast", "Nucleus", "Endoplasmic reticulum"],
+                correctAnswer: 1,
+                explanation: "Chloroplasts are the organelles where photosynthesis takes place in plant cells."
+            },
+            {
+                question: "Which of the following best describes homeostasis?",
+                options: ["The process of cell division", "The maintenance of a stable internal environment", "The movement of water across a membrane", "The breakdown of glucose for energy"],
+                correctAnswer: 1,
+                explanation: "Homeostasis refers to the maintenance of a stable internal environment despite changes in external conditions."
+            },
+            {
+                question: "Which of the following is NOT a component of nucleic acids?",
+                options: ["Phosphate group", "Nitrogenous base", "Amino acid", "Pentose sugar"],
+                correctAnswer: 2,
+                explanation: "Amino acids are the building blocks of proteins, not nucleic acids."
+            },
+            {
+                question: "Which of the following is a function of the lymphatic system?",
+                options: ["Transport of oxygen to tissues", "Return of excess tissue fluid to the bloodstream", "Production of bile", "Regulation of body temperature"],
+                correctAnswer: 1,
+                explanation: "One of the main functions of the lymphatic system is to collect and return excess tissue fluid to the bloodstream."
+            },
+            {
+                question: "Which of the following is the correct pathway of blood flow through the heart?",
+                options: ["Right atrium → right ventricle → lungs → left atrium → left ventricle → body", "Left atrium → left ventricle → lungs → right atrium → right ventricle → body", "Right atrium → left atrium → right ventricle → left ventricle → lungs → body", "Left ventricle → left atrium → lungs → right ventricle → right atrium → body"],
+                correctAnswer: 0,
+                explanation: "The correct pathway of blood flow through the heart starts from the right atrium to the right ventricle, and so on."
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let userAnswers = Array(quizData.length).fill(null);
+        let timer;
+        let timeLeft = 30;
+        let questionAnswered = false;
+
+        const questionText = document.getElementById('question-text');
+        const optionsContainer = document.getElementById('options-container');
+        const explanation = document.getElementById('explanation');
+        const explanationText = document.getElementById('explanation-text');
+        const currentQuestionElement = document.getElementById('current-question');
+        const totalQuestionsElement = document.getElementById('total-questions');
+        const progressBar = document.getElementById('progress-bar');
+        const timerElement = document.getElementById('timer');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const resultsContainer = document.getElementById('results');
+        const questionContainer = document.getElementById('question-container');
+        const scorePercentage = document.getElementById('score-percentage');
+        const correctAnswers = document.getElementById('correct-answers');
+        const incorrectAnswers = document.getElementById('incorrect-answers');
+        const unanswered = document.getElementById('unanswered');
+        const restartBtn = document.getElementById('restart-btn');
+
+        function initQuiz() {
+            totalQuestionsElement.textContent = quizData.length;
+            loadQuestion(currentQuestionIndex);
+            updateProgressBar();
+            
+            prevBtn.onclick = goToPreviousQuestion;
+            nextBtn.onclick = goToNextQuestion;
+            restartBtn.onclick = restartQuiz;
+        }
+
+        function loadQuestion(index) {
+            clearInterval(timer);
+            questionAnswered = false;
+            timeLeft = 30;
+            startTimer();
+            
+            currentQuestionElement.textContent = index + 1;
+            questionText.textContent = quizData[index].question;
+            
+            optionsContainer.innerHTML = '';
+            
+            quizData[index].options.forEach((option, i) => {
+                const optionElement = document.createElement('div');
+                optionElement.classList.add('option');
+                
+                const letterElement = document.createElement('div');
+                letterElement.classList.add('option-letter');
+                letterElement.textContent = String.fromCharCode(65 + i); 
+                
+                const textElement = document.createElement('div');
+                textElement.classList.add('option-text');
+                textElement.textContent = option;
+                
+                optionElement.appendChild(letterElement);
+                optionElement.appendChild(textElement);
+                
+                if (userAnswers[index] === i) {
+                    if (i === quizData[index].correctAnswer) {
+                        optionElement.classList.add('correct');
+                    } else {
+                        optionElement.classList.add('incorrect');
+                    }
+                    showExplanation();
+                    nextBtn.disabled = false;
+                }
+                
+                optionElement.onclick = () => selectOption(i);
+                optionsContainer.appendChild(optionElement);
+            });
+            
+            explanation.style.display = 'none';
+            prevBtn.disabled = index === 0;
+            nextBtn.disabled = userAnswers[index] === null;
+            updateProgressBar();
+        }
+
+        function selectOption(optionIndex) {
+            if (questionAnswered) return;
+            questionAnswered = true;
+            clearInterval(timer);
+            
+            const options = document.querySelectorAll('.option');
+            const correctAnswerIndex = quizData[currentQuestionIndex].correctAnswer;
+            
+            userAnswers[currentQuestionIndex] = optionIndex;
+            
+            if (optionIndex === correctAnswerIndex) {
+                score++;
+            }
+            
+            options.forEach((option, i) => {
+                if (i === correctAnswerIndex) {
+                    option.classList.add('correct');
+                } else if (i === optionIndex && optionIndex !== correctAnswerIndex) {
+                    option.classList.add('incorrect');
+                }
+            });
+            
+            showExplanation();
+            nextBtn.disabled = false;
+        }
+        
+        function showExplanation() {
+            explanation.style.display = 'block';
+            explanationText.textContent = quizData[currentQuestionIndex].explanation;
+        }
+        
+        function goToPreviousQuestion() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                loadQuestion(currentQuestionIndex);
+            }
+        }
+        
+        function goToNextQuestion() {
+            if (currentQuestionIndex < quizData.length - 1) {
+                currentQuestionIndex++;
+                loadQuestion(currentQuestionIndex);
+            } else {
+                showResults();
+            }
+        }
+
+        function startTimer() {
+            timerElement.textContent = `${timeLeft}s`;
+            timer = setInterval(() => {
+                timeLeft--;
+                timerElement.textContent = `${timeLeft}s`;
+                if (timeLeft <= 0) {
+                    clearInterval(timer);
+                    timeOut();
+                }
+            }, 1000);
+        }
+        
+        function timeOut() {
+            if (!questionAnswered) {
+                questionAnswered = true;
+                const options = document.querySelectorAll('.option');
+                const correctAnswerIndex = quizData[currentQuestionIndex].correctAnswer;
+                userAnswers[currentQuestionIndex] = null;
+                options[correctAnswerIndex].classList.add('correct');
+                showExplanation();
+                nextBtn.disabled = false;
+            }
+        }
+        
+        function updateProgressBar() {
+            const progress = ((currentQuestionIndex + 1) / quizData.length) * 100;
+            progressBar.style.width = `${progress}%`;
+        }
+        
+        function showResults() {
+            clearInterval(timer);
+            questionContainer.style.display = 'none';
+            document.querySelector('.navigation').style.display = 'none';
+            resultsContainer.style.display = 'block';
+            
+            let correctCount = userAnswers.filter((ans, idx) => ans === quizData[idx].correctAnswer).length;
+            let incorrectCount = userAnswers.filter((ans, idx) => ans !== null && ans !== quizData[idx].correctAnswer).length;
+            let unansweredCount = userAnswers.filter(ans => ans === null).length;
+            let percentage = Math.round((correctCount / quizData.length) * 100);
+            
+            scorePercentage.textContent = `${percentage}%`;
+            correctAnswers.textContent = correctCount;
+            incorrectAnswers.textContent = incorrectCount;
+            unanswered.textContent = unansweredCount;
+        }
+
+        function restartQuiz() {
+            currentQuestionIndex = 0;
+            score = 0;
+            userAnswers = Array(quizData.length).fill(null);
+            resultsContainer.style.display = 'none';
+            questionContainer.style.display = 'block';
+            document.querySelector('.navigation').style.display = 'flex';
+            initQuiz();
+        }
+
+        window.onload = initQuiz;
+    </script>
+</body>
+</html>

@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English Quiz</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: url('homebg.jpg') no-repeat center center fixed;
+            background-size: cover;
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            background: transparent;
+        }
+
+        .navbar__container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar__brand {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #c0392b; 
+    text-decoration: none;
+}
+
+        .navbar__list {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        nav a {
+            position: relative;
+            text-decoration: none;
+            color: #f9f9f9;
+            padding: 10px 15px;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        nav a::after {
+            content: "";
+            position: absolute;
+            width: 0;
+            height: 2px;
+            left: 50%;
+            bottom: 0;
+            background-color: #2d6a4f; 
+            transition: width 0.3s ease, left 0.3s ease;
+            border-radius: 2px;
+        }
+
+        nav a:hover {
+            color: #2d6a4f;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+            left: 0;
+        }
+
+        .navbar__toggle {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        .navbar__toggle .bar {
+            display: block;
+            width: 25px;
+            height: 3px;
+            background-color: #333;
+            margin: 5px auto;
+            transition: all 0.3s ease;
+        }
+        
+        .quiz-container {
+            max-width: 800px;
+            width: 100%;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            margin-top: 60px; 
+        }
+        
+        .option {
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 2px solid #e2e8f0;
+        }
+        
+        .option:hover {
+            background-color: #f8fafc;
+            transform: translateY(-2px);
+        }
+        
+        .option.correct {
+            background-color: #d1fae5;
+            border-color: #10b981;
+            color: #065f46;
+            animation: pulse 1s;
+        }
+        
+        .option.incorrect {
+            background-color: #fee2e2;
+            border-color: #ef4444;
+            color: #7f1d1d;
+            animation: shake 0.5s;
+        }
+        
+        .progress-bar {
+            height: 8px;
+            background-color: #e2e8f0;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background-color: #3b82f6;
+            transition: width 0.3s ease;
+        }
+        
+        .timer-bar {
+            height: 6px;
+            background-color: #e2e8f0;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+        
+        .timer-fill {
+            height: 100%;
+            background-color: #3b82f6;
+            transition: width 0.1s linear;
+        }
+        
+        .btn {
+            transition: all 0.3s ease;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+        
+        .btn:active {
+            transform: translateY(0);
+        }
+        
+        .explanation {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+        }
+        
+        .explanation.show {
+            max-height: 500px;
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        .slide-in {
+            animation: slideIn 0.5s ease-out;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-5px); }
+            40%, 80% { transform: translateX(5px); }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes slideIn {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        .flag-colors {
+            background: linear-gradient(to right, #078930 33.3%, #FCDD09 33.3%, #FCDD09 66.6%, #DA121A 66.6%);
+            height: 8px;
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 15px 20px;
+            }
+            .navbar__toggle {
+                display: block;
+            }
+            .navbar__menu {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: rgba(255, 255, 255, 0.95);
+                backdrop-filter: blur(10px);
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            }
+            .navbar__menu.active {
+                display: block;
+            }
+            .navbar__list {
+                flex-direction: column;
+                align-items: center;
+                padding: 20px 0;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+    <header class="navbar">
+        <div class="navbar__container">
+            <a href="index.html" class="navbar__brand">PrepZone</a>
+            <button class="navbar__toggle" id="navbarToggle" aria-label="Toggle navigation" aria-controls="navbarMenu" aria-expanded="false">
+                <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+            </button>
+            <nav id="navbarMenu" class="navbar__menu" role="navigation" aria-labelledby="navbarToggle">
+                <ul class="navbar__list">
+                    <li class="navbar__item"><a href="index.html" class="navbar__link">Home</a></li>
+                    <li class="navbar__item"><a href="about us.html" class="navbar__link">About us</a></li>
+                    <li class="navbar__item"><a href="subjects.html" class="navbar__link">Subjects</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="quiz-container mx-auto my-8 slide-in">
+        <div class="flag-colors"></div>
+        
+        <div class="p-6">
+            <div class="flex justify-between items-center mb-6">
+                <h1 class="text-2xl font-bold text-gray-800">Ethiopian English Grade 11 Quiz</h1>
+                <div class="bg-blue-100 text-blue-800 font-semibold px-4 py-1 rounded-full">
+                    Score: <span id="score">0</span>/<span id="total">10</span>
+                </div>
+            </div>
+            
+            <div class="mb-4">
+                <div class="flex justify-between items-center mb-1">
+                    <span class="text-sm text-gray-600">Question <span id="current-question">1</span> of 10</span>
+                    <span class="text-sm text-gray-600" id="timer">30s</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 10%;"></div>
+                </div>
+            </div>
+            
+            <div class="timer-bar mt-2 mb-6">
+                <div class="timer-fill" style="width: 100%;"></div>
+            </div>
+            
+            <div id="question-container" class="mb-6 fade-in">
+                <h2 id="question-text" class="text-xl font-medium text-gray-800 mb-4"></h2>
+                <div id="options-container" class="space-y-3"></div>
+            </div>
+            
+            <div id="explanation-container" class="explanation bg-gray-50 p-4 rounded-lg mb-6">
+                <h3 class="font-medium text-gray-800 mb-2">Explanation:</h3>
+                <p id="explanation-text" class="text-gray-700"></p>
+            </div>
+            
+            <div class="flex justify-between">
+                <button id="prev-btn" class="btn bg-gray-200 hover:bg-gray-300 text-gray-800 px-5 py-2 rounded-lg font-medium disabled:opacity-50 disabled:cursor-not-allowed">Previous</button>
+                <button id="next-btn" class="btn bg-blue-600 hover:bg-blue-700 text-white px-5 py-2 rounded-lg font-medium disabled:opacity-50 disabled:cursor-not-allowed">Next</button>
+            </div>
+        </div>
+    </div>
+    
+    <div id="results-container" class="quiz-container mx-auto my-8 p-6 hidden slide-in">
+        <div class="flag-colors"></div>
+        <div class="text-center py-8">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4">Quiz Completed!</h2>
+            <div class="text-5xl font-bold text-blue-600 mb-6"><span id="final-score">0</span>/10</div>
+            <p class="text-gray-700 mb-6">Thank you for completing the Ethiopian English Grade 11 Quiz.</p>
+            <button id="restart-btn" class="btn bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-medium">Restart Quiz</button>
+        </div>
+    </div>
+
+    <script>
+        const quizData = [
+            {
+                question: "Which of the following is a correct use of the present perfect tense?",
+                options: [
+                    "I am going to school yesterday.",
+                    "She has completed her assignment.",
+                    "They were playing football tomorrow.",
+                    "He did not came to the party."
+                ],
+                correctAnswer: 1,
+                explanation: "The present perfect tense is formed with 'has/have' + past participle. 'She has completed her assignment' correctly uses this structure to describe an action that was completed at an unspecified time before now."
+            },
+            {
+                question: "Choose the sentence with the correct use of a conditional statement:",
+                options: [
+                    "If I will see him, I will tell him.",
+                    "If I would see him, I will tell him.",
+                    "If I see him, I will tell him.",
+                    "If I saw him, I will tell him."
+                ],
+                correctAnswer: 2,
+                explanation: "In first conditional sentences (for possible future situations), we use 'if + present simple' in the if-clause and 'will + infinitive' in the main clause. 'If I see him, I will tell him' follows this structure correctly."
+            },
+            {
+                question: "Identify the sentence with the correct subject-verb agreement:",
+                options: [
+                    "The group of students are studying for the exam.",
+                    "Each of the boys have their own room.",
+                    "Neither of the options are correct.",
+                    "One of the students has forgotten his book."
+                ],
+                correctAnswer: 3,
+                explanation: "When using 'one of the + plural noun', the verb should be singular. 'One of the students has forgotten his book' correctly uses the singular verb 'has' to agree with the singular subject 'one'."
+            },
+            {
+                question: "Which sentence contains a gerund?",
+                options: [
+                    "She wants to swim in the lake.",
+                    "Swimming is her favorite activity.",
+                    "She swims every morning.",
+                    "She will swim tomorrow."
+                ],
+                correctAnswer: 1,
+                explanation: "A gerund is a verb form that functions as a noun and ends in '-ing'. In 'Swimming is her favorite activity', 'swimming' is a gerund functioning as the subject of the sentence."
+            },
+            {
+                question: "Choose the sentence with the correct use of reported speech:",
+                options: [
+                    "He said that he is going to the market.",
+                    "He said that he was going to the market.",
+                    "He said that he will go to the market.",
+                    "He said that he has gone to the market."
+                ],
+                correctAnswer: 1,
+                explanation: "In reported speech, when the reporting verb is in the past tense ('said'), the tense in the reported clause typically shifts backward. 'He said that he was going to the market' correctly shifts 'I am going' to 'he was going'."
+            },
+            {
+                question: "Which of the following is a complex sentence?",
+                options: [
+                    "The sun was shining and the birds were singing.",
+                    "The sun was shining; the birds were singing.",
+                    "Although the sun was shining, it was cold.",
+                    "The sun was shining."
+                ],
+                correctAnswer: 2,
+                explanation: "A complex sentence contains an independent clause and at least one dependent clause. 'Although the sun was shining, it was cold' has the dependent clause 'Although the sun was shining' and the independent clause 'it was cold'."
+            },
+            {
+                question: "Identify the sentence with the passive voice:",
+                options: [
+                    "The teacher explained the lesson clearly.",
+                    "The students understood the concept.",
+                    "The lesson was explained by the teacher.",
+                    "Everyone listened attentively."
+                ],
+                correctAnswer: 2,
+                explanation: "In passive voice, the subject receives the action rather than performing it. 'The lesson was explained by the teacher' is in passive voice, with 'the lesson' as the subject receiving the action of being explained."
+            },
+            {
+                question: "Which word is an adverb in the sentence: 'She speaks English fluently'?",
+                options: [
+                    "She",
+                    "speaks",
+                    "English",
+                    "fluently"
+                ],
+                correctAnswer: 3,
+                explanation: "An adverb typically modifies a verb, adjective, or another adverb. In this sentence, 'fluently' is an adverb that modifies the verb 'speaks', telling how she speaks English."
+            },
+            {
+                question: "Choose the sentence with the correct use of articles:",
+                options: [
+                    "He is best student in the class.",
+                    "She bought an uniform for school.",
+                    "I saw a elephant at the zoo.",
+                    "They visited the Nile River last summer."
+                ],
+                correctAnswer: 3,
+                explanation: "We use 'the' with specific rivers, seas, and oceans. 'They visited the Nile River last summer' correctly uses 'the' before 'Nile River'. The other options have article errors: 'the best student', 'a uniform' (not 'an' because 'uniform' begins with a consonant sound), and 'an elephant' (not 'a')."
+            },
+            {
+                question: "Identify the correct sentence:",
+                options: [
+                    "Neither Abebe nor Kebede were at the meeting.",
+                    "Neither Abebe nor Kebede was at the meeting.",
+                    "Neither Abebe nor Kebede are at the meeting.",
+                    "Neither Abebe nor Kebede have attended the meeting."
+                ],
+                correctAnswer: 1,
+                explanation: "When using 'neither...nor', the verb agrees with the noun closest to it. In 'Neither Abebe nor Kebede was at the meeting', the singular verb 'was' correctly agrees with the singular noun 'Kebede' that is closest to it."
+            }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+        let timer;
+        let timeLeft = 30;
+        let answered = false;
+        let userAnswers = Array(quizData.length).fill(null);
+
+        const questionText = document.getElementById('question-text');
+        const optionsContainer = document.getElementById('options-container');
+        const explanationContainer = document.getElementById('explanation-container');
+        const explanationText = document.getElementById('explanation-text');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const currentQuestionEl = document.getElementById('current-question');
+        const scoreEl = document.getElementById('score');
+        const timerEl = document.getElementById('timer');
+        const timerFill = document.querySelector('.timer-fill');
+        const progressFill = document.querySelector('.progress-fill');
+        const quizContainer = document.querySelector('.quiz-container');
+        const resultsContainer = document.getElementById('results-container');
+        const finalScoreEl = document.getElementById('final-score');
+        const restartBtn = document.getElementById('restart-btn');
+        const navbarToggle = document.getElementById('navbarToggle');
+        const navbarMenu = document.getElementById('navbarMenu');
+
+        navbarToggle.addEventListener('click', () => {
+            navbarMenu.classList.toggle('active');
+        });
+
+        function initQuiz() {
+            loadQuestion();
+            updateNavButtons();
+            startTimer();
+        }
+
+        function loadQuestion() {
+            const question = quizData[currentQuestion];
+            questionText.textContent = question.question;
+            optionsContainer.innerHTML = '';
+            
+            question.options.forEach((option, index) => {
+                const optionElement = document.createElement('div');
+                optionElement.className = 'option p-4 rounded-lg';
+                optionElement.innerHTML = `
+                    <div class="flex items-center">
+                        <div class="w-6 h-6 flex items-center justify-center rounded-full border-2 border-gray-300 mr-3">
+                            ${String.fromCharCode(65 + index)}
+                        </div>
+                        <span>${option}</span>
+                    </div>
+                `;
+                
+                if (userAnswers[currentQuestion] !== null) {
+                    if (index === userAnswers[currentQuestion]) {
+                        if (index === question.correctAnswer) {
+                            optionElement.classList.add('correct');
+                        } else {
+                            optionElement.classList.add('incorrect');
+                        }
+                    } else if (index === question.correctAnswer) {
+                        optionElement.classList.add('correct');
+                    }
+                    explanationContainer.classList.add('show');
+                } else {
+                    optionElement.addEventListener('click', () => selectOption(index));
+                    explanationContainer.classList.remove('show');
+                }
+                
+                optionsContainer.appendChild(optionElement);
+            });
+            
+            explanationText.textContent = question.explanation;
+            currentQuestionEl.textContent = currentQuestion + 1;
+            progressFill.style.width = `${((currentQuestion + 1) / quizData.length) * 100}%`;
+            
+            questionText.classList.remove('fade-in');
+            void questionText.offsetWidth; 
+            questionText.classList.add('fade-in');
+            
+            optionsContainer.classList.remove('fade-in');
+            void optionsContainer.offsetWidth; 
+            optionsContainer.classList.add('fade-in');
+        }
+
+        function selectOption(selectedIndex) {
+            if (answered) return;
+            
+            answered = true;
+            clearInterval(timer);
+            
+            const question = quizData[currentQuestion];
+            const options = optionsContainer.querySelectorAll('.option');
+            
+            userAnswers[currentQuestion] = selectedIndex;
+            
+            options.forEach((option, index) => {
+                if (index === selectedIndex) {
+                    if (index === question.correctAnswer) {
+                        option.classList.add('correct');
+                        score++;
+                        scoreEl.textContent = score;
+                    } else {
+                        option.classList.add('incorrect');
+                    }
+                } else if (index === question.correctAnswer) {
+                    option.classList.add('correct');
+                }
+                
+                option.removeEventListener('click', selectOption);
+            });
+            
+            explanationContainer.classList.add('show');
+            
+            setTimeout(() => {
+                if (currentQuestion < quizData.length - 1) {
+                    nextQuestion();
+                } else {
+                    showResults();
+                }
+            }, 2000);
+        }
+
+        function nextQuestion() {
+            if (currentQuestion < quizData.length - 1) {
+                currentQuestion++;
+                answered = false;
+                loadQuestion();
+                updateNavButtons();
+                resetTimer();
+            } else {
+                showResults();
+            }
+        }
+
+        function prevQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                answered = userAnswers[currentQuestion] !== null;
+                loadQuestion();
+                updateNavButtons();
+                resetTimer();
+            }
+        }
+
+        function updateNavButtons() {
+            prevBtn.disabled = currentQuestion === 0;
+            nextBtn.disabled = currentQuestion === quizData.length - 1 && userAnswers[currentQuestion] !== null;
+        }
+
+        function startTimer() {
+            timeLeft = 30;
+            timerEl.textContent = `${timeLeft}s`;
+            timerFill.style.width = '100%';
+            timerFill.style.backgroundColor = '#3b82f6';
+            
+            timer = setInterval(() => {
+                timeLeft--;
+                timerEl.textContent = `${timeLeft}s`;
+                timerFill.style.width = `${(timeLeft / 30) * 100}%`;
+                
+                if (timeLeft <= 10) {
+                    timerFill.style.backgroundColor = '#ef4444';
+                }
+                
+                if (timeLeft <= 0) {
+                    clearInterval(timer);
+                    if (userAnswers[currentQuestion] === null) {
+                        userAnswers[currentQuestion] = -1;
+                        const options = optionsContainer.querySelectorAll('.option');
+                        options.forEach((option, index) => {
+                            if (index === quizData[currentQuestion].correctAnswer) {
+                                option.classList.add('correct');
+                            }
+                            option.replaceWith(option.cloneNode(true));
+                        });
+                        explanationContainer.classList.add('show');
+                        
+                        setTimeout(() => {
+                            if (currentQuestion < quizData.length - 1) {
+                                nextQuestion();
+                            } else {
+                                showResults();
+                            }
+                        }, 2000);
+                    }
+                }
+            }, 1000);
+        }
+
+        function resetTimer() {
+            clearInterval(timer);
+            if (userAnswers[currentQuestion] === null) {
+                startTimer();
+            } else {
+                timerEl.textContent = '0s';
+                timerFill.style.width = '0%';
+            }
+        }
+
+        function showResults() {
+            quizContainer.classList.add('hidden');
+            resultsContainer.classList.remove('hidden');
+            finalScoreEl.textContent = score;
+        }
+
+        function restartQuiz() {
+            currentQuestion = 0;
+            score = 0;
+            answered = false;
+            userAnswers = Array(quizData.length).fill(null);
+            scoreEl.textContent = score;
+            
+            resultsContainer.classList.add('hidden');
+            quizContainer.classList.remove('hidden');
+            
+            initQuiz();
+        }
+
+        prevBtn.addEventListener('click', prevQuestion);
+        nextBtn.addEventListener('click', nextQuestion);
+        restartBtn.addEventListener('click', restartQuiz);
+
+        initQuiz();
+    </script>
+</body>
+</html>

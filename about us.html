@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>About Us - PrepZone</title>
+  <link rel="stylesheet" type="text/css" href="about.css">
+  <style>
+     :root {
+            --color-background: #fff;
+            --color-text: #2c3e50;
+            --color-primary: #e74c3c;
+            --color-primary-darker: #c0392b; 
+            --color-secondary: #3498db;
+            --color-highlight-bg: #f2f5f7;
+            --font-family-sans-serif: "Nunito", system-ui, -apple-system, sans-serif;
+            --font-weight-bold: 700;
+            --navbar-height: 80px;
+            --navbar-padding: 1.5rem;
+            --container-width: 1140px;
+            --transition-speed: 0.3s;
+            --transition-bounce: cubic-bezier(0.68, -0.55, 0.27, 1.55);
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@500;700&display=swap');
+        
+        *, *::before, *::after { box-sizing: border-box; }
+
+        body {
+            margin: 0; font-family: var(--font-family-sans-serif);
+            font-size: 1rem; font-weight: 500; line-height: 1.6;
+            color: var(--color-text); background-color: var(--color-background);
+        }
+        
+        
+        ul { list-style: none; margin: 0; padding: 0; }
+        a { text-decoration: none; color: inherit; }
+
+        .navbar {
+            height: var(--navbar-height); display: flex; align-items: center;
+            background-color: rgba(255, 255, 255, 0.05);
+            border-bottom: 2px solid var(--color-highlight-bg);
+            position: sticky; top: 0; z-index: 1000;
+        }
+        .navbar__container {
+            display: flex; justify-content: space-between; align-items: center;
+            width: 100%; max-width: var(--container-width);
+            margin: 0 auto; padding: 0 var(--navbar-padding);
+        }
+        .navbar__brand { font-size: 1.75rem; font-weight: var(--font-weight-bold); color: var(--color-primary); }
+        .navbar__toggle { display: block; border: none; padding: 0.5rem; background: transparent; cursor: pointer; z-index: 1001; }
+        .navbar__toggle .bar { display: block; width: 25px; height: 3px; margin: 5px auto; background-color: var(--color-text); border-radius: 3px; transition: all var(--transition-speed) var(--transition-bounce); }
+        
+        .navbar__toggle.is-active .bar:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+        .navbar__toggle.is-active .bar:nth-child(2) { opacity: 0; }
+        .navbar__toggle.is-active .bar:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+        
+        .navbar__menu { display: none; flex-direction: column; width: 100%; position: absolute; top: var(--navbar-height); left: 0; background-color: var(--color-background); border-bottom: 2px solid var(--color-highlight-bg); box-shadow: 0 10px 20px rgba(0,0,0,0.04); z-index: 999; }
+        .navbar__menu.is-active { display: flex; }
+        .navbar__item { text-align: center; }
+        .navbar__link { display: block; padding: 1.5rem; font-weight: var(--font-weight-bold); transition: background-color var(--transition-speed) ease; }
+        .navbar__link:hover, .navbar__link:focus { background-color: var(--color-highlight-bg); }
+        :is(.navbar__toggle, .navbar__link):focus-visible { outline: 3px solid var(--color-secondary); outline-offset: 2px; }
+
+        @media (min-width: 768px) {
+            .navbar__toggle { display: none; }
+            .navbar__menu { display: flex; flex-direction: row; align-items: center; position: static; width: auto; background: none; border: none; box-shadow: none; }
+            .navbar__list { display: flex; align-items: center; gap: 0.5rem; }
+            .navbar__link { padding: 0.5rem 1rem; position: relative; }
+            
+            .navbar__link:not(.navbar__link--cta):hover, 
+            .navbar__link:not(.navbar__link--cta):focus { background-color: transparent; }
+            
+            
+            .navbar__link:not(.navbar__link--cta)::after {
+                content: ''; position: absolute; bottom: 0; left: 50%; width: 0;
+                height: 3px; background-color: var(--color-secondary);
+                transition: all var(--transition-speed) ease; transform: translateX(-50%);
+            }
+            .navbar__link:not(.navbar__link--cta):hover::after, .navbar__link:not(.navbar__link--cta):focus::after { width: 100%; }
+
+            
+            .navbar__item--cta { margin-left: 1rem; }
+            .navbar__link--cta {
+                background-color: var(--color-primary); color: #fff;
+                padding: 0.75rem 1.5rem; border-radius: 50px;
+                transition: transform var(--transition-speed) var(--transition-bounce), 
+                            background-color var(--transition-speed) ease;
+            }
+            .navbar__item {
+              color:#ffffff;
+            }
+            .navbar__link--cta:hover, .navbar__link--cta:focus {
+                background-color: var(--color-primary);
+                transform: scale(1.1);
+            }
+        }
+        
+        
+        @media (prefers-reduced-motion: reduce) {
+            
+            .navbar__toggle .bar, .navbar__link:not(.navbar__link--cta)::after, .navbar__link--cta { transition: none; }
+            
+            .navbar__link:not(.navbar__link--cta):hover::after, .navbar__link:not(.navbar__link--cta):focus::after { width: 100%; }
+            
+            .navbar__link--cta:hover, .navbar__link--cta:focus {
+                transform: none;
+                background-color: var(--color-primary-darker);
+            }
+        }
+        
+header {
+  background-color: rgba(15, 23, 42, 0.9); 
+  backdrop-filter: blur(10px);              
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  position: sticky;                      
+  top: 0;
+  width: 100%;
+  padding: 15px 50px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 1000;                          
+}
+  </style>
+</head>
+<body>
+
+  <header class="navbar">
+        <div class="navbar__container">
+            <a href="index.html" class="navbar__brand">PrepZone</a>
+            <button class="navbar__toggle" id="navbarToggle" aria-label="Toggle navigation" aria-controls="navbarMenu" aria-expanded="false">
+                <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+            </button>
+            <nav id="navbarMenu" class="navbar__menu" role="navigation" aria-labelledby="navbarToggle">
+                <ul class="navbar__list">
+                    <li class="navbar__item"><a href="index.html" class="navbar__link">Home</a></li>
+                    <li class="navbar__item"><a href="about us.html" class="navbar__link">About us</a></li>
+                    <li class="navbar__item"><a href="subjects.html" class="navbar__link">Subjects</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+  <main class="features">
+    <div>
+  <h2 class="section-title">About PrepZone</h2>
+  
+  <div class="features-grid">
+    
+    <div class="feature-card">
+      <h3>Our Mission</h3>
+      <p>To empower students with free, quality resources that make learning engaging and effective, anytime and anywhere.</p>
+    </div>
+    <div class="feature-card">
+      <h3>What We Offer</h3>
+      <p>Interactive quizzes, flashcards, and study tools for subjects like Math, Physics, Chemistry, Biology, English, ICT, and Agriculture.</p>
+    </div>
+    <div class="feature-card">
+      <h3>Our Goal</h3>
+      <p>Help students gain confidence and master subjects through clear explanations, practice, and interactive learning tools.</p>
+    </div>
+    <div class="feature-card">
+      <h3>Who We Are</h3>
+      <p>PrepZone is proudly created by Kinu & Team, passionate about making education better for Ethiopian high school students.</p>
+    </div>
+  </div>
+  </div>
+
+  <div>
+  <h2 class="section-title">Developed by</h2>
+  <div class="features-grid">
+    <div class="feature-card">
+      <h3>Kineab Wondye</h3>
+      <p>Designer, Developer & Frontend Developer</p>
+    </div>
+  </div>
+  </div>
+</main>
+
+  <footer class="footer-wave" role="contentinfo">
+        <div class="container">
+            <div class="footer-wave__main-grid">
+                <div class="footer-wave__about">
+                    <h3 class="footer-wave__heading">About Us</h3>
+                    <p>We help students gain confidence and master subjects through clear explanations, practice, and interactive learning tools.</p>
+                </div>
+                <div class="footer-wave__links">
+                    <h3 class="footer-wave__heading">Navigate</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about us.html">About</a></li>
+                        <li><a href="subjects.html">Subjects</a></li>
+                    </ul>
+                </div>
+                <div class="footer-wave__links">
+                    <h3 class="footer-wave__heading">Resources</h3>
+                    <ul>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Support</a></li>
+                    </ul>
+                </div>
+                 <div class="footer-wave__links">
+                    <h3 class="footer-wave__heading">Legal</h3>
+                    <ul>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-wave__bottom">
+                <p class="footer-wave__copyright">&copy; 2025 PrepZone. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

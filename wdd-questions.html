@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WDD Quiz</title>
+    <style>
+        :root {
+            --color-background: #fff;
+            --color-text: #2c3e50;
+            --color-primary: #e74c3c;
+            --color-primary-darker: #c0392b;
+            --color-secondary: #3498db;
+            --color-highlight-bg: #f2f5f7;
+            --font-family-sans-serif: "Nunito", system-ui, -apple-system, sans-serif;
+            --font-weight-bold: 700;
+            --navbar-height: 80px;
+            --navbar-padding: 1.5rem;
+            --container-width: 1140px;
+            --transition-speed: 0.3s;
+            --transition-bounce: cubic-bezier(0.68, -0.55, 0.27, 1.55);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: url('homebg.jpg') no-repeat center center fixed;
+            background-size: cover;
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            background: transparent;
+        }
+
+        .navbar__container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .navbar__brand {
+            font-weight: bold;
+            font-size: 1.25rem;
+            color: #c0392b;;
+            text-decoration: none;
+        }
+
+        .navbar__list {
+            display: flex;
+            gap: 1.5rem;
+            list-style: none;
+        }
+
+        nav a {
+            position: relative;
+            text-decoration: none;
+            color: #ffffff;
+            padding: 10px 15px;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        nav a::after {
+            content: "";
+            position: absolute;
+            width: 0;
+            height: 2px;
+            left: 50%;
+            bottom: 0;
+            background-color: #2d6a4f; 
+            transition: width 0.3s ease, left 0.3s ease;
+            border-radius: 2px;
+        }
+
+        nav a:hover {
+            color: #2d6a4f;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+            left: 0;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 800px;
+            background-color: white;
+            border-radius: 1rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            position: relative;
+            margin-top: 60px;
+        }
+
+        .header {
+            background-color: var(--primary);
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .quiz-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem 1.5rem;
+            background-color: var(--primary-light);
+            color: white;
+        }
+
+        .timer {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .timer-bar {
+            width: 100%;
+            height: 6px;
+            background-color: rgba(255, 255, 255, 0.3);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .timer-progress {
+            height: 100%;
+            background-color: white;
+            width: 100%;
+            transition: width 1s linear;
+        }
+
+        .question-container {
+            padding: 2rem;
+        }
+
+        .question {
+            font-size: 1.25rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .options {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .option {
+            padding: 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+        }
+
+        .option:hover {
+            border-color: var(--primary-light);
+            background-color: #f8fafc;
+        }
+
+        .option.selected {
+            border-color: var(--primary);
+            background-color: #eff6ff;
+        }
+
+        .option.correct {
+            border-color: var(--success);
+            background-color: rgba(16, 185, 129, 0.1);
+        }
+
+        .option.incorrect {
+            border-color: var(--danger);
+            background-color: rgba(239, 68, 68, 0.1);
+        }
+
+        .option-label {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            width: 100%;
+        }
+
+        .option-marker {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background-color: #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .option.selected .option-marker {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .option.correct .option-marker {
+            background-color: var(--success);
+            color: white;
+        }
+
+        .option.incorrect .option-marker {
+            background-color: var(--danger);
+            color: white;
+        }
+
+        .explanation {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            background-color: #f8fafc;
+            border-left: 4px solid var(--primary);
+            display: none;
+        }
+
+        .explanation.show {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-light);
+        }
+
+        .btn-secondary {
+            background-color: #e2e8f0;
+            color: #475569;
+        }
+
+        .btn-secondary:hover {
+            background-color: #cbd5e1;
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .progress {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .progress-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: #e2e8f0;
+            cursor: pointer;
+        }
+
+        .progress-dot.active {
+            background-color: var(--primary);
+        }
+
+        .progress-dot.correct {
+            background-color: var(--success);
+        }
+
+        .progress-dot.incorrect {
+            background-color: var(--danger);
+        }
+
+        .results {
+            padding: 2rem;
+            text-align: center;
+            display: none;
+        }
+
+        .results.show {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        .score-circle {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            margin: 0 auto 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            font-weight: bold;
+            color: white;
+            position: relative;
+            background: conic-gradient(var(--primary) 0%, var(--primary) 0%, #e2e8f0 0%);
+        }
+
+        .score-text {
+            font-size: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        .results-breakdown {
+            margin-top: 2rem;
+            text-align: left;
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .result-item:last-child {
+            border-bottom: none;
+        }
+
+        .restart-btn {
+            margin-top: 2rem;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @media (max-width: 640px) {
+            .container {
+                border-radius: 0;
+                box-shadow: none;
+            }
+            .question-container {
+                padding: 1.5rem;
+            }
+            .navigation {
+                padding: 1rem;
+            }
+            .btn {
+                padding: 0.5rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="navbar">
+        <div class="navbar__container">
+            <a href="index.html" class="navbar__brand">PrepZone</a>
+            <nav id="navbarMenu" class="navbar__menu" role="navigation">
+                <ul class="navbar__list">
+                    <li class="navbar__item"><a href="index.html" class="navbar__link">Home</a></li>
+                    <li class="navbar__item"><a href="about us.html" class="navbar__link">About us</a></li>
+                    <li class="navbar__item"><a href="subjects.html" class="navbar__link">Subjects</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="header">
+            <h1>WDD Quiz</h1>
+        </div>
+        
+        <div class="quiz-info">
+            <div class="question-number">Question <span id="current-question">1</span> of <span id="total-questions">10</span></div>
+            <div class="timer">
+                <span id="timer-value">30</span> seconds left
+            </div>
+        </div>
+        
+        <div class="timer-bar">
+            <div class="timer-progress" id="timer-progress"></div>
+        </div>
+        
+        <div class="question-container" id="question-container">
+            <div class="question" id="question-text"></div>
+            <div class="options" id="options-container"></div>
+            <div class="explanation" id="explanation"></div>
+        </div>
+        
+        <div class="results" id="results">
+            <h2>Quiz Results</h2>
+            <div class="score-circle" id="score-circle">
+                <div id="score-percentage">0%</div>
+                <div class="score-text">Score</div>
+            </div>
+            <div class="results-breakdown">
+                <div class="result-item">
+                    <span>Total Questions:</span>
+                    <span>10</span>
+                </div>
+                <div class="result-item">
+                    <span>Correct Answers:</span>
+                    <span id="correct-answers">0</span>
+                </div>
+                <div class="result-item">
+                    <span>Incorrect Answers:</span>
+                    <span id="incorrect-answers">0</span>
+                </div>
+                <div class="result-item">
+                    <span>Unanswered:</span>
+                    <span id="unanswered">0</span>
+                </div>
+            </div>
+            <button class="btn btn-primary restart-btn" id="restart-btn">Restart Quiz</button>
+        </div>
+        
+        <div class="navigation">
+            <button class="btn btn-secondary" id="prev-btn" disabled>Previous</button>
+            <div class="progress" id="progress-container"></div>
+            <button class="btn btn-primary" id="next-btn" disabled>Next</button>
+        </div>
+    </div>
+
+    <script>
+        const quizData = [
+            {
+                question: "What does HTML stand for?",
+                options: [
+                    "Hyper Text Markup Language",
+                    "High Tech Modern Language",
+                    "Hyper Transfer Markup Language",
+                    "Hyperlink Text Management Language"
+                ],
+                correctAnswer: 0,
+                explanation: "HTML stands for Hyper Text Markup Language. It is the standard markup language for creating web pages and web applications."
+            },
+            {
+                question: "Which CSS property is used to change the text color of an element?",
+                options: [
+                    "text-style",
+                    "font-color",
+                    "color",
+                    "text-color"
+                ],
+                correctAnswer: 2,
+                explanation: "The 'color' property is used to set the color of text in CSS. For example: p { color: blue; }"
+            },
+            {
+                question: "Which of the following is NOT a JavaScript data type?",
+                options: [
+                    "String",
+                    "Boolean",
+                    "Character",
+                    "Number"
+                ],
+                correctAnswer: 2,
+                explanation: "JavaScript does not have a 'Character' data type. It has String, Number, Boolean, Object, Undefined, Null, Symbol, and BigInt."
+            },
+            {
+                question: "What is the correct CSS syntax for making all the <p> elements bold?",
+                options: [
+                    "p {text-size: bold;}",
+                    "p {font-weight: bold;}",
+                    "p {style: bold;}",
+                    "<p style='font-size: bold;'>"
+                ],
+                correctAnswer: 1,
+                explanation: "The correct CSS syntax is 'p {font-weight: bold;}'. The font-weight property defines how bold or light the text appears."
+            },
+            {
+                question: "Which HTML tag is used to create a hyperlink?",
+                options: [
+                    "<link>",
+                    "<a>",
+                    "<href>",
+                    "<url>"
+                ],
+                correctAnswer: 1,
+                explanation: "The <a> (anchor) tag is used to create hyperlinks in HTML. The href attribute specifies the URL of the page the link goes to."
+            },
+            {
+                question: "Which property is used to change the background color in CSS?",
+                options: [
+                    "bgcolor",
+                    "color-background",
+                    "background-color",
+                    "background"
+                ],
+                correctAnswer: 2,
+                explanation: "The 'background-color' property is used to set the background color of an element in CSS. The 'background' property can also be used as a shorthand."
+            },
+            {
+                question: "What is the correct way to comment in JavaScript?",
+                options: [
+                    "<!-- This is a comment -->",
+                    "/* This is a comment */",
+                    "// This is a comment",
+                    "# This is a comment"
+                ],
+                correctAnswer: 2,
+                explanation: "In JavaScript, single-line comments start with //. Multi-line comments start with /* and end with */."
+            },
+            {
+                question: "Which CSS property controls the text size?",
+                options: [
+                    "text-size",
+                    "font-style",
+                    "text-style",
+                    "font-size"
+                ],
+                correctAnswer: 3,
+                explanation: "The 'font-size' property is used to specify the size of text in CSS. For example: p { font-size: 16px; }"
+            },
+            {
+                question: "What is the correct HTML element for inserting a line break?",
+                options: [
+                    "<lb>",
+                    "<break>",
+                    "<br>",
+                    "<newline>"
+                ],
+                correctAnswer: 2,
+                explanation: "The <br> tag inserts a single line break in HTML. It is an empty element, which means it doesn't need a closing tag."
+            },
+            {
+                question: "Which JavaScript method is used to access an HTML element by its ID?",
+                options: [
+                    "getElementById()",
+                    "querySelector()",
+                    "getElementsByClassName()",
+                    "getElementByName()"
+                ],
+                correctAnswer: 0,
+                explanation: "The getElementById() method returns the element that has the ID attribute with the specified value. It's one of the most common methods for accessing HTML elements in JavaScript."
+            }
+        ];
+
+        let currentQuestion = 0;
+        let userAnswers = Array(quizData.length).fill(null);
+        let timer;
+        let timeLeft = 35;
+        let isAnswered = false;
+
+        const questionText = document.getElementById('question-text');
+        const optionsContainer = document.getElementById('options-container');
+        const explanation = document.getElementById('explanation');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const currentQuestionSpan = document.getElementById('current-question');
+        const totalQuestionsSpan = document.getElementById('total-questions');
+        const timerValue = document.getElementById('timer-value');
+        const timerProgress = document.getElementById('timer-progress');
+        const progressContainer = document.getElementById('progress-container');
+        const resultsContainer = document.getElementById('results');
+        const questionContainer = document.getElementById('question-container');
+        const scorePercentage = document.getElementById('score-percentage');
+        const scoreCircle = document.getElementById('score-circle');
+        const correctAnswers = document.getElementById('correct-answers');
+        const incorrectAnswers = document.getElementById('incorrect-answers');
+        const unanswered = document.getElementById('unanswered');
+        const restartBtn = document.getElementById('restart-btn');
+
+        function initQuiz() {
+            totalQuestionsSpan.textContent = quizData.length;
+            createProgressDots();
+            loadQuestion();
+            
+            prevBtn.addEventListener('click', goToPreviousQuestion);
+            nextBtn.addEventListener('click', goToNextQuestion);
+            restartBtn.addEventListener('click', restartQuiz);
+        }
+
+        function createProgressDots() {
+            progressContainer.innerHTML = '';
+            for (let i = 0; i < quizData.length; i++) {
+                const dot = document.createElement('div');
+                dot.classList.add('progress-dot');
+                if (i === 0) dot.classList.add('active');
+                dot.dataset.index = i;
+                dot.addEventListener('click', () => {
+                    if (userAnswers[i] !== null || i <= currentQuestion) {
+                        goToQuestion(i);
+                    }
+                });
+                progressContainer.appendChild(dot);
+            }
+        }
+
+        function updateProgressDots() {
+            const dots = document.querySelectorAll('.progress-dot');
+            dots.forEach((dot, index) => {
+                dot.classList.remove('active', 'correct', 'incorrect');
+                if (index === currentQuestion) {
+                    dot.classList.add('active');
+                } else if (userAnswers[index] !== null) {
+                    if (userAnswers[index] === quizData[index].correctAnswer) {
+                        dot.classList.add('correct');
+                    } else {
+                        dot.classList.add('incorrect');
+                    }
+                }
+            });
+        }
+
+        function loadQuestion() {
+            clearInterval(timer);
+            const question = quizData[currentQuestion];
+            questionText.textContent = question.question;
+            currentQuestionSpan.textContent = currentQuestion + 1;
+            
+            optionsContainer.innerHTML = '';
+            
+            question.options.forEach((option, index) => {
+                const optionElement = document.createElement('div');
+                optionElement.classList.add('option');
+                
+                if (userAnswers[currentQuestion] !== null) {
+                    isAnswered = true;
+                    if (userAnswers[currentQuestion] === index) {
+                        optionElement.classList.add('selected');
+                        if (index === question.correctAnswer) {
+                            optionElement.classList.add('correct');
+                        } else {
+                            optionElement.classList.add('incorrect');
+                        }
+                    } else if (index === question.correctAnswer) {
+                        optionElement.classList.add('correct');
+                    }
+                } else {
+                    isAnswered = false;
+                }
+                
+                optionElement.innerHTML = `
+                    <label class="option-label">
+                        <div class="option-marker">${String.fromCharCode(65 + index)}</div>
+                        <div class="option-text">${option}</div>
+                    </label>
+                `;
+                
+                optionElement.addEventListener('click', () => selectOption(index));
+                optionsContainer.appendChild(optionElement);
+            });
+            
+            explanation.textContent = question.explanation;
+            if (userAnswers[currentQuestion] !== null) {
+                explanation.classList.add('show');
+            } else {
+                explanation.classList.remove('show');
+                startTimer();
+            }
+            
+            prevBtn.disabled = currentQuestion === 0;
+            nextBtn.disabled = userAnswers[currentQuestion] === null;
+            
+            updateProgressDots();
+        }
+
+        function selectOption(optionIndex) {
+            if (isAnswered) return;
+            
+            isAnswered = true;
+            clearInterval(timer);
+            
+            userAnswers[currentQuestion] = optionIndex;
+            
+            const options = document.querySelectorAll('.option');
+            options.forEach((option, index) => {
+                option.classList.remove('selected', 'correct', 'incorrect');
+                
+                if (index === optionIndex) {
+                    option.classList.add('selected');
+                    if (index === quizData[currentQuestion].correctAnswer) {
+                        option.classList.add('correct');
+                    } else {
+                        option.classList.add('incorrect');
+                    }
+                } else if (index === quizData[currentQuestion].correctAnswer) {
+                    option.classList.add('correct');
+                }
+            });
+            
+            explanation.classList.add('show');
+            nextBtn.disabled = false;
+            updateProgressDots();
+        }
+
+        function startTimer() {
+            clearInterval(timer);
+            timeLeft = 30;
+            timerValue.textContent = timeLeft;
+            timerProgress.style.width = '100%';
+            timerProgress.style.backgroundColor = 'white';
+            
+            timer = setInterval(() => {
+                timeLeft--;
+                timerValue.textContent = timeLeft;
+                timerProgress.style.width = `${(timeLeft / 30) * 100}%`;
+                
+                if (timeLeft <= 5) {
+                    timerProgress.style.backgroundColor = '#ef4444';
+                }
+                
+                if (timeLeft <= 0) {
+                    clearInterval(timer);
+                    timeOut();
+                }
+            }, 1000);
+        }
+
+        function timeOut() {
+            if (isAnswered) return;
+            isAnswered = true;
+            userAnswers[currentQuestion] = null;
+            
+            const options = document.querySelectorAll('.option');
+            options.forEach((option, index) => {
+                if (index === quizData[currentQuestion].correctAnswer) {
+                    option.classList.add('correct');
+                }
+            });
+            
+            explanation.classList.add('show');
+            nextBtn.disabled = false;
+            updateProgressDots();
+        }
+
+        function goToPreviousQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                loadQuestion();
+            }
+        }
+
+        function goToNextQuestion() {
+            if (currentQuestion < quizData.length - 1) {
+                currentQuestion++;
+                loadQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function goToQuestion(index) {
+            currentQuestion = index;
+            loadQuestion();
+        }
+
+        function showResults() {
+            clearInterval(timer);
+            questionContainer.style.display = 'none';
+            resultsContainer.classList.add('show');
+            document.querySelector('.navigation').style.display = 'none';
+            
+            const correctCount = userAnswers.filter((answer, index) => answer === quizData[index].correctAnswer).length;
+            const incorrectCount = userAnswers.filter((answer, index) => answer !== null && answer !== quizData[index].correctAnswer).length;
+            const unansweredCount = userAnswers.filter(answer => answer === null).length;
+            
+            const percentage = Math.round((correctCount / quizData.length) * 100);
+            
+            scorePercentage.textContent = `${percentage}%`;
+            correctAnswers.textContent = correctCount;
+            incorrectAnswers.textContent = incorrectCount;
+            unanswered.textContent = unansweredCount;
+            
+            scoreCircle.style.background = `conic-gradient(
+                var(--primary) 0%,
+                var(--primary) ${percentage}%,
+                #e2e8f0 ${percentage}%
+            )`;
+            
+            if (percentage >= 80) {
+                scoreCircle.style.backgroundColor = '#10b981';
+            } else if (percentage >= 60) {
+                scoreCircle.style.backgroundColor = '#f59e0b';
+            } else {
+                scoreCircle.style.backgroundColor = '#ef4444';
+            }
+        }
+
+        function restartQuiz() {
+            currentQuestion = 0;
+            userAnswers = Array(quizData.length).fill(null);
+            isAnswered = false;
+            
+            questionContainer.style.display = 'block';
+            resultsContainer.classList.remove('show');
+            document.querySelector('.navigation').style.display = 'flex';
+            
+            createProgressDots();
+            loadQuestion();
+        }
+
+        window.addEventListener('DOMContentLoaded', initQuiz);
+    </script>
+</body>
+</html>
